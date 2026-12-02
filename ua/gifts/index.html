@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="uk">
-<head><meta name="robots" content="noindex,follow"><script src="../../assets/russian-only.js"></script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Подарунковий сертифікат · Кераміка · Saged.club Валенсія</title>
-<meta name="description" content="Подаруйте заняття керамікою в Saged.club. Сертифікат на одного або двох — ліплення, випал, готовий виріб. Ідеальний подарунок у Валенсії.">
+<title>Подарунковий сертифікат · два заняття керамікою · Saged.club Валенсія</title>
+<meta name="description" content="Подаруйте два заняття керамікою у Валенсії: на першому — ліплення, на другому — глазур. Після випалу готова кераміка їде додому. 60 € на одного, 120 € на двох. Оплата онлайн.">
 <meta property="og:title" content="Подарунковий сертифікат · Saged.club">
-<meta property="og:description" content="Подаруйте заняття керамікою. Сертифікат на одного або двох — ліплення, випал, готовий виріб.">
-<meta property="og:image" content="https://saged.club/assets/images/og-cover.jpg">
+<meta property="og:description" content="Два заняття керамікою у Валенсії. Досвід не потрібен. 60 € на одного, 120 € на двох — оплата онлайн.">
+<meta property="og:image" content="https://saged.club/assets/images/workshop-teaching.jpg">
 <meta property="og:url" content="https://saged.club/ua/gifts/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
-<meta name="theme-color" content="#9F4D2D">
+<meta name="theme-color" content="#F9F4ED">
 <link rel="canonical" href="https://saged.club/ua/gifts/">
 <link rel="alternate" hreflang="ru" href="https://saged.club/gifts/">
 <link rel="alternate" hreflang="uk" href="https://saged.club/ua/gifts/">
@@ -20,272 +20,421 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css">
 <style>
-  .gift-hero {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 4rem var(--gutter) 3rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3.5rem;
-    align-items: center;
+  @font-face {
+    font-family: 'SagedCyr';
+    src: url('../../assets/fonts/saged-display-cyrillic-v1.403.woff') format('woff');
+    font-display: swap;
   }
-  .gift-hero__copy { display: flex; flex-direction: column; align-items: flex-start; }
-  .gift-hero__copy h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin-bottom: 1.25rem; }
-  .gift-hero__copy .lead { font-size: 1.05rem; color: var(--muted); line-height: 1.65; margin: 0 0 2rem; }
-  .gift-hero__img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 4px; }
+  :root {
+    --bg: #F9F4ED;
+    --sand: #F1E9DA;
+    --ink: #2A2520;
+    --muted: #6B5F54;
+    --terracotta: #9F4D2D;
+    --orange: #FF7A23;
+    --line: #E1D6C5;
+    --white: #FFFDF9;
+    --danger: #A3341F;
+    --max: 1080px;
+    --gutter: 16px;
+  }
+  @media (min-width: 720px) { :root { --gutter: 32px; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 16px/1.6 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--terracotta); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .display { font-family: 'SagedCyr', 'Inter', sans-serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1.02; margin: 0; }
+  .eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--terracotta); margin: 0 0 0.75rem; }
 
-  .gift-section { max-width: var(--max); margin: 0 auto; padding: 3.5rem var(--gutter); }
-  .gift-section + .gift-section { border-top: 1px solid var(--line); }
-  .cert-preview { width: 100%; border-radius: 4px; display: block; margin-top: 2rem; }
+  /* Header */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 14px; padding-bottom: 14px; }
+  .top img { width: 88px; height: auto; }
+  .top a.wa-mini { font-size: 0.9rem; font-weight: 500; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 0.9rem; background: var(--white); white-space: nowrap; }
 
-  .gift-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
-  .gift-card {
-    background: var(--bg-sand); border: 1px solid var(--line);
-    border-radius: 4px; padding: 2rem 1.75rem; display: flex; flex-direction: column;
-  }
-  .gift-card.featured { background: var(--terracotta); color: var(--bg); border-color: var(--terracotta); }
-  .gift-card.featured .muted,
-  .gift-card.featured .eyebrow { color: rgba(255,255,255,0.7); }
-  .gift-card__price {
-    font-family: 'Inter', sans-serif;
-    font-size: 3.2rem; font-weight: 400; line-height: 1; margin: 0.75rem 0 0.25rem;
-  }
-  .gift-card__who { font-size: 0.95rem; color: var(--muted); margin-bottom: 1.5rem; }
-  .gift-card.featured .gift-card__who { color: rgba(255,255,255,0.7); }
-  .gift-card__includes { list-style: none; padding: 0; margin: 0 0 1.75rem; font-size: 0.95rem; line-height: 1.6; }
-  .gift-card__includes li { padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
-  .gift-card.featured .gift-card__includes li { border-bottom-color: rgba(255,255,255,0.2); }
-  .gift-card__includes li:last-child { border-bottom: none; }
-  .gift-card__cta { margin-top: auto; }
-
-  .cta-gift {
-    display: inline-block; background: var(--terracotta); color: var(--bg);
-    padding: 0.9rem 1.8rem; border-radius: 999px; font-weight: 500;
-    border: 2px solid var(--terracotta); transition: background 0.15s ease, color 0.15s ease;
-    text-align: center; width: 100%; font-size: 0.95rem;
-  }
-  .cta-gift:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-  .gift-card.featured .cta-gift { background: var(--bg); color: var(--terracotta); border-color: var(--bg); }
-  .gift-card.featured .cta-gift:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
-  .step__num { font-family: 'Inter', sans-serif; font-size: 2.5rem; color: var(--terracotta); line-height: 1; margin-bottom: 0.75rem; }
-  .step__title { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
-  .step__body { font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
-
-  .cert-wrap {
-    margin-top: 2rem; background: #F2A882; border-radius: 8px; padding: 1.5rem;
-  }
-  .cert-ticket {
-    display: grid; grid-template-columns: 72px 1fr 140px;
-    background: #F0EBE3; border-radius: 4px; min-height: 190px;
-    overflow: hidden; position: relative;
-  }
-  .cert-ticket::before, .cert-ticket::after {
-    content: ''; position: absolute; top: 0; bottom: 0; width: 0;
-    border-left: 2px dashed #ccc; z-index: 1;
-  }
-  .cert-ticket::before { left: 72px; }
-  .cert-ticket::after  { right: 140px; }
-  .cert-stub { display: flex; align-items: center; justify-content: center; padding: 1rem; }
-  .cert-stub__text {
-    font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
-    font-weight: 700; color: #E8622A;
-    writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;
-  }
-  .cert-body { padding: 1.5rem 1.5rem 1rem; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
-  .cert-body__top { position: relative; }
-  .cert-surprise { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 900; color: #E8622A; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1; margin-bottom: 0.4rem; font-family: 'Inter', sans-serif; }
-  .cert-palm { position: absolute; top: -4px; left: -4px; font-size: 1rem; }
-  .cert-star { position: absolute; top: 0; right: 2rem; font-size: 1.1rem; }
-  .cert-tagline { font-style: italic; margin-bottom: 0.1rem; font-family: 'Inter', sans-serif; font-size: 1rem; color: #2A2520; }
-  .cert-class { font-size: clamp(1rem, 2.5vw, 1.25rem); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #2A2520; font-family: 'Inter', sans-serif; }
-  .cert-hand { font-size: 1rem; margin-top: 0.5rem; }
-  .cert-footer { font-size: 0.62rem; color: #6B5F54; margin-top: 0.75rem; border-top: 1px solid #ddd; padding-top: 0.5rem; }
-  .cert-right { padding: 1.25rem 1rem; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.78rem; color: #2A2520; }
-  .cert-icons { font-size: 1.4rem; letter-spacing: 0.1em; }
-  .cert-to { border-bottom: 1px solid #2A2520; padding-bottom: 2px; min-width: 80px; font-size: 0.78rem; }
-  .cert-location { font-size: 0.72rem; color: #6B5F54; line-height: 1.5; }
-  @media (max-width: 580px) {
-    .cert-ticket { grid-template-columns: 50px 1fr 110px; }
-    .cert-stub__text { font-size: 0.6rem; }
+  /* Hero */
+  .hero { display: grid; gap: 1.5rem; padding-top: 0.5rem; padding-bottom: 2.5rem; }
+  .hero > *, .order__grid > *, .steps > * { min-width: 0; }
+  .hero h1 { font-size: clamp(2.1rem, 8.6vw, 3.7rem); overflow-wrap: break-word; }
+  .hero h1 em { font-style: normal; color: var(--orange); }
+  .hero .lead { font-size: 1.08rem; color: var(--muted); margin: 1rem 0 1.5rem; max-width: 34rem; }
+  .prices { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .price-pill { background: var(--sand); border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.95rem; }
+  .price-pill b { color: var(--terracotta); font-weight: 600; }
+  .hero__photo { border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--sand); }
+  .hero__photo img { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 860px) {
+    .hero { grid-template-columns: 1.05fr 1fr; align-items: center; gap: 3rem; padding-top: 2rem; padding-bottom: 4rem; }
+    .hero__photo { aspect-ratio: 4 / 5; }
   }
 
-  .faq-list { margin-top: 1.5rem; }
-  .faq-item { border-top: 1px solid var(--line); padding: 1.25rem 0; }
-  .faq-item:last-child { border-bottom: 1px solid var(--line); }
-  .faq-q { font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
-  .faq-a { font-size: 0.95rem; color: var(--muted); line-height: 1.6; margin: 0; }
-
-  @media (max-width: 680px) {
-    .gift-hero { grid-template-columns: 1fr; }
-    .gift-hero__img { aspect-ratio: 16/9; }
-    .gift-cards { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr; gap: 1.5rem; }
-    .cert-preview { padding: 2rem 1.5rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    background: var(--terracotta); color: var(--white); border: 0; border-radius: 999px;
+    font: 600 1rem/1 'Inter', sans-serif; padding: 1.05rem 1.6rem; min-height: 52px;
+    text-decoration: none; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease;
   }
+  .btn:hover { background: var(--ink); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.6; cursor: progress; }
+  .btn--block { width: 100%; }
+
+  /* Steps */
+  .section { padding: 3rem 0; border-top: 1px solid var(--line); }
+  .section h2 { font-size: clamp(1.7rem, 6.6vw, 2.8rem); margin-bottom: 1.5rem; overflow-wrap: break-word; }
+  .steps { display: grid; gap: 1rem; counter-reset: step; }
+  .step { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem 1.25rem 1.25rem 4.25rem; position: relative; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 1.1rem; top: 1.1rem; width: 2.2rem; height: 2.2rem; border-radius: 50%;
+    background: var(--orange); color: var(--white); font-weight: 600; display: grid; place-items: center;
+  }
+  .step h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+  .step p { margin: 0; color: var(--muted); }
+  .note { margin: 1.25rem 0 0; color: var(--muted); }
+  @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+
+  /* Order form */
+  .order { background: var(--sand); padding: 3rem 0; scroll-margin-top: 0; }
+  .order__grid { display: grid; gap: 2rem; }
+  .order__grid { grid-template-areas: 'intro' 'form' 'cert'; }
+  .order__intro { grid-area: intro; } .order__form { grid-area: form; } .order__cert { grid-area: cert; margin: 0; }
+  @media (min-width: 860px) { .order__grid { grid-template-columns: 0.8fr 1.2fr; grid-template-areas: 'intro form' 'cert form'; grid-template-rows: auto 1fr; align-items: start; row-gap: 1rem; } }
+  @media (min-width: 860px) { .order__cert { align-self: start; } }
+  .order h2 { font-size: clamp(1.7rem, 6.6vw, 2.8rem); margin-bottom: 0.75rem; overflow-wrap: break-word; }
+  .order__intro p { color: var(--muted); margin: 0 0 1rem; }
+  .cert-img { border-radius: 10px; width: 100%; max-width: 420px; margin: 0 auto; }
+  form { background: var(--white); border-radius: 16px; padding: 1.25rem; border: 1px solid var(--line); }
+  @media (min-width: 720px) { form { padding: 2rem; } }
+  fieldset { border: 0; margin: 0 0 1.5rem; padding: 0; min-width: 0; }
+  legend { font-weight: 600; font-size: 1.02rem; margin-bottom: 0.75rem; padding: 0; }
+  .choices { display: grid; gap: 0.6rem; }
+  .choices--2 { grid-template-columns: 1fr 1fr; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .choice span {
+    display: block; border: 1.5px solid var(--line); border-radius: 12px; padding: 0.85rem 1rem;
+    background: var(--bg); cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    min-height: 52px;
+  }
+  .choice b { display: block; font-size: 1.35rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
+  .choice small { display: block; color: var(--muted); font-size: 0.88rem; line-height: 1.35; }
+  .choice strong { font-weight: 600; display: block; line-height: 1.35; }
+  .choice input:checked + span { border-color: var(--terracotta); background: #FBEFE6; }
+  .choice input:focus-visible + span { outline: 3px solid rgba(159,77,45,0.35); outline-offset: 2px; }
+  label.field { display: block; margin-bottom: 1rem; }
+  label.field > span { display: block; font-size: 0.92rem; font-weight: 500; margin-bottom: 0.35rem; }
+  label.field > span small { font-weight: 400; color: var(--muted); }
+  input[type=text], input[type=tel] {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+    background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 0.8rem 0.9rem; min-height: 50px;
+  }
+  input[type=text]:focus, input[type=tel]:focus { outline: none; border-color: var(--terracotta); background: var(--white); }
+  input[aria-invalid=true] { border-color: var(--danger); }
+  .hint { font-size: 0.85rem; color: var(--muted); margin: 0.35rem 0 0; }
+  .hidden { display: none !important; }
+  .form-error { color: var(--danger); font-size: 0.92rem; margin: 0 0 1rem; }
+  .pay-note { font-size: 0.85rem; color: var(--muted); text-align: center; margin: 0.85rem 0 0; }
+
+  /* Banners */
+  .banner { border-radius: 14px; padding: 1.25rem 1.25rem; margin: 0 0 1.5rem; }
+  .banner--ok { background: var(--white); border: 1.5px solid var(--terracotta); }
+  .banner--ok h2 { font-size: clamp(1.6rem, 6vw, 2.4rem); margin: 0 0 0.5rem; overflow-wrap: break-word; }
+  .banner--ok p { margin: 0 0 0.5rem; }
+  .banner--info { background: var(--white); border: 1px solid var(--line); }
+
+  /* FAQ */
+  .faq details { border-top: 1px solid var(--line); padding: 1rem 0; }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; color: var(--terracotta); font-size: 1.3rem; line-height: 1; }
+  .faq details[open] summary::after { content: '–'; }
+  .faq p { margin: 0.6rem 0 0; color: var(--muted); }
+
+  /* Contact */
+  .contact { text-align: center; padding: 3rem 0; border-top: 1px solid var(--line); }
+  .contact h2 { font-size: clamp(1.7rem, 6.6vw, 2.6rem); margin-bottom: 0.75rem; overflow-wrap: break-word; }
+  .contact p { color: var(--muted); margin: 0 0 1.25rem; }
+  .btn--wa { background: #1F7A4D; }
+  .btn--wa:hover { background: var(--ink); }
+
+  footer { padding: 2rem 0 6rem; font-size: 0.85rem; color: var(--muted); }
+  footer a { color: var(--muted); }
+
+  /* Sticky mobile CTA */
+  .sticky {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+    background: rgba(249,244,237,0.96); border-top: 1px solid var(--line); backdrop-filter: blur(6px);
+    transform: translateY(110%); transition: transform 0.2s ease;
+  }
+  .sticky.show { transform: none; }
+  @media (min-width: 860px) { .sticky { display: none; } }
+
+  /* Consent banner (Meta Pixel only after "Разрешить") */
+  .consent { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); width: calc(100% - 2rem); max-width: 28rem;
+    background: var(--ink); color: var(--bg); padding: 1.1rem 1.25rem; border-radius: 12px; font-size: 0.9rem; z-index: 999; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+  .consent p { margin: 0 0 0.9rem; }
+  .consent__buttons { display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap; }
+  .consent button { font: inherit; cursor: pointer; border-radius: 999px; padding: 0.55rem 1rem; border: 1px solid currentColor; background: transparent; color: inherit; }
+  .consent .btn-solid { background: var(--bg); color: var(--ink); border-color: var(--bg); }
 </style>
 <script defer data-domain="saged.club" src="https://plausible.io/js/script.js"></script>
 </head>
 <body>
 
-<header class="topbar">
-  <a class="brand" href="../" aria-label="Saged.club home">
-    <img src="../../assets/images/logo-saged-club.svg" alt="Saged.club" width="88" height="40">
-  </a>
-  <nav class="topnav" aria-label="Sections">
-    <a href="../studio/">Дорослим</a>
-    <a href="../kids/">Дітям</a>
-    <a href="../coworking/">Коворкінг</a>
-    <a href="../events/">Події</a>
-    <span class="topnav__current">Подарунки</span>
-    <a href="../private/">Приватно</a>
-  </nav>
-  <nav class="lang" aria-label="Language">
-    <span class="lang__current">UA</span>
-    <a href="../../gifts/" class="lang__alt">RU</a><a href="../../en/gifts/" class="lang__alt">EN</a><a href="../../es/" class="lang__alt">ES</a>
-  </nav>
+<header class="wrap top">
+  <a href="/" aria-label="Saged.club — на головну"><img src="../../assets/images/logo-saged-club.svg" alt="Saged.club" width="88" height="40"></a>
+  <a class="wa-mini" href="https://wa.me/34605543300?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%21%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D0%B5%20%D0%BF%D0%B8%D1%82%D0%B0%D0%BD%D0%BD%D1%8F%20%D1%89%D0%BE%D0%B4%D0%BE%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D1%83%D0%BD%D0%BA%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D1%96%D0%BA%D0%B0%D1%82%D0%B0" target="_blank" rel="noopener">WhatsApp</a>
 </header>
 
 <main>
-
-  <!-- HERO -->
-  <section class="gift-hero">
-    <div class="gift-hero__copy">
-      <p class="eyebrow">Saged.club · Подарунковий сертифікат</p>
-      <h1>Подаруйте час<br>руками</h1>
-      <p class="lead">Дві години з глиною, маленька група, Кориця поруч. Готовий виріб забирають додому через два тижні — після випалу.</p>
-      <a href="https://wa.me/34605543300?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%21+%D0%A5%D0%BE%D1%87%D1%83+%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D0%B8+%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D1%83%D0%BD%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9+%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D1%96%D0%BA%D0%B0%D1%82" class="cta" target="_blank" rel="noopener">Написати — вибрати сертифікат</a>
+  <section class="wrap hero">
+    <div>
+      <p class="eyebrow">Подарунковий сертифікат</p>
+      <h1 class="display">Свята вже <em>близько</em></h1>
+      <p class="lead">Уявіть: ваша близька людина ліпить свій виріб із&nbsp;глини, а&nbsp;за тиждень покриває його глазур’ю. Після випалу забирає готову кераміку додому.</p>
+      <div class="prices">
+        <span class="price-pill">На одного — <b>60 €</b></span>
+        <span class="price-pill">На двох — <b>120 €</b></span>
+      </div>
+      <a class="btn" href="#order" data-cta="hero">Купити сертифікат</a>
     </div>
-    <img class="gift-hero__img" src="../../assets/images/workshop-teaching.jpg" alt="Кориця веде заняття керамікою в Saged.club" loading="eager">
+    <div class="hero__photo">
+      <img src="../../assets/images/workshop-teaching.jpg" alt="Заняття керамікою в майстерні Saged.club" width="1600" height="1066" loading="eager">
+    </div>
   </section>
 
-  <!-- GIFT OPTIONS -->
-  <section class="gift-section">
-    <p class="eyebrow">Варіанти</p>
-    <h2>Виберіть сертифікат</h2>
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Що всередині</p>
+      <h2 class="display">Два заняття в майстерні у Валенсії</h2>
+      <div class="steps">
+        <div class="step"><h3>Ліпить свій виріб</h3><p>Перше заняття — робота з глиною, своя річ з нуля.</p></div>
+        <div class="step"><h3>За тиждень — глазур</h3><p>На другому занятті виріб покривають глазур’ю.</p></div>
+        <div class="step"><h3>Готова кераміка додому</h3><p>Після випалу річ можна забрати додому.</p></div>
+      </div>
+      <p class="note">Досвід не потрібен — усе необхідне вже є в майстерні.</p>
+    </div>
+  </section>
 
-    <div class="gift-cards">
+  <section class="order" id="order">
+    <div class="wrap order__grid">
+      <div class="order__intro">
+        <p class="eyebrow">Оформлення</p>
+        <h2 class="display">Купити сертифікат</h2>
+        <p>Заповніть кілька полів і оплатіть карткою. Сертифікат надішлемо отримувачу або надрукуємо — заберете в студії.</p>
+      </div>
+      <figure class="order__cert">
+        <img class="cert-img" src="../../assets/images/gift-certificate-2-classes.jpg" alt="Так виглядає подарунковий сертифікат Saged.club на 2 заняття керамікою" width="1000" height="1191" loading="lazy">
+      </figure>
 
-      <div class="gift-card">
-        <p class="eyebrow">Для одного</p>
-        <div class="gift-card__price">€60</div>
-        <p class="gift-card__who">Одна людина · 2 заняття</p>
-        <ul class="gift-card__includes">
-          <li>Дві зустрічі по 2 години</li>
-          <li>Глина, інструменти, глазур</li>
-          <li>Два випали (бісквітний + глазурний)</li>
-          <li>Готовий виріб додому</li>
-          <li>Чай під час заняття</li>
-          <li>Сертифікат на папері або PDF</li>
-        </ul>
-        <div class="gift-card__cta">
-          <a href="https://wa.me/34605543300?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%21+%D0%A5%D0%BE%D1%87%D1%83+%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D1%83%D0%B2%D0%B0%D1%82%D0%B8+%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D1%96%D0%BA%D0%B0%D1%82+%D0%BD%D0%B0+%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE+%2860%E2%82%AC%29" class="cta-gift" target="_blank" rel="noopener">Написати у WhatsApp</a>
+      <div class="order__form">
+        <div id="paid-banner" class="banner banner--ok hidden" role="status">
+          <h2 class="display">Дякуємо! Оплата пройшла</h2>
+          <p>Ми отримали ваше замовлення і напишемо вам у WhatsApp, щоб усе підтвердити. Чек від Stripe прийде на пошту.</p>
+          <p>Якщо залишилися питання — <a href="https://wa.me/34605543300?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%21%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D0%B5%20%D0%BF%D0%B8%D1%82%D0%B0%D0%BD%D0%BD%D1%8F%20%D1%89%D0%BE%D0%B4%D0%BE%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D1%83%D0%BD%D0%BA%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D1%96%D0%BA%D0%B0%D1%82%D0%B0" target="_blank" rel="noopener">напишіть нам у WhatsApp</a>.</p>
         </div>
-      </div>
-
-      <div class="gift-card featured">
-        <p class="eyebrow">Для двох</p>
-        <div class="gift-card__price">€120</div>
-        <p class="gift-card__who">Дві людини · разом</p>
-        <ul class="gift-card__includes">
-          <li>Два місця в одній групі</li>
-          <li>Дві зустрічі по 2 години</li>
-          <li>Глина, інструменти, глазур</li>
-          <li>Два випали — два вироби</li>
-          <li>Підходить парі, подругам, сестрам</li>
-          <li>Сертифікат на папері або PDF</li>
-        </ul>
-        <div class="gift-card__cta">
-          <a href="https://wa.me/34605543300?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%21+%D0%A5%D0%BE%D1%87%D1%83+%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D1%83%D0%B2%D0%B0%D1%82%D0%B8+%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D1%96%D0%BA%D0%B0%D1%82+%D0%BD%D0%B0+%D0%B4%D0%B2%D0%BE%D1%85+%28120%E2%82%AC%29" class="cta-gift" target="_blank" rel="noopener">Написати у WhatsApp</a>
+        <div id="cancel-banner" class="banner banner--info hidden" role="status">
+          Оплату не завершено — гроші не списано. Можна спробувати ще раз нижче.
         </div>
-      </div>
 
-    </div>
-  </section>
+        <form id="gift-form" novalidate>
+          <fieldset>
+            <legend>1. Сертифікат</legend>
+            <div class="choices choices--2">
+              <label class="choice"><input type="radio" name="package" value="1" checked><span><b>60 €</b><small>на одного · 2 заняття</small></span></label>
+              <label class="choice"><input type="radio" name="package" value="2"><span><b>120 €</b><small>на двох · 2 заняття</small></span></label>
+            </div>
+          </fieldset>
 
-  <!-- HOW IT WORKS -->
-  <section class="gift-section">
-    <p class="eyebrow">Як це працює</p>
-    <h2>Три кроки</h2>
+          <fieldset>
+            <legend>2. Кому даруєте</legend>
+            <label class="field"><span>Ім’я отримувача</span>
+              <input type="text" name="recipient_name" autocomplete="off" maxlength="80" required placeholder="Наприклад, Анна">
+            </label>
+            <label class="field"><span>Від кого <small>(підпишемо на сертифікаті, за бажанням)</small></span>
+              <input type="text" name="from_line" autocomplete="off" maxlength="80" placeholder="Наприклад, від Марії">
+            </label>
+          </fieldset>
 
-    <div class="steps">
-      <div>
-        <div class="step__num">01</div>
-        <div class="step__title">Пишете нам</div>
-        <p class="step__body">Напишіть у WhatsApp — скажіть для кого, на одного або двох. Ми надішлемо посилання на оплату і уточнимо деталі.</p>
-      </div>
-      <div>
-        <div class="step__num">02</div>
-        <div class="step__title">Отримуєте сертифікат</div>
-        <p class="step__body">Після оплати — красивий PDF на пошту (або паперовий, якщо потрібен фізично). Без терміну дії — людина сама обирає зручний четвер.</p>
-      </div>
-      <div>
-        <div class="step__num">03</div>
-        <div class="step__title">Людина приходить</div>
-        <p class="step__body">Отримувач пише нам у WhatsApp, обирає дату. Дві зустрічі по 2 години — і через ~2 тижні забирає свій виріб.</p>
-      </div>
-    </div>
-  </section>
+          <fieldset>
+            <legend>3. Як передати сертифікат</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="delivery" value="send" checked><span><strong>Надіслати отримувачу</strong><small>Надішлемо сертифікат у WhatsApp або на пошту</small></span></label>
+              <label class="choice"><input type="radio" name="delivery" value="pickup"><span><strong>Заберу надрукований у студії</strong><small>C/ de les Cuines, 8 — домовимося про час у WhatsApp</small></span></label>
+            </div>
+            <label class="field" id="recipient-contact-field" style="margin-top:1rem">
+              <span>WhatsApp або e-mail отримувача</span>
+              <input type="text" name="recipient_contact" autocomplete="off" maxlength="120" placeholder="+34 … або name@mail.com">
+            </label>
+          </fieldset>
 
-  <!-- CERTIFICATE PREVIEW -->
-  <section class="gift-section">
-    <p class="eyebrow">Як виглядає</p>
-    <h2>Сертифікат</h2>
+          <fieldset>
+            <legend>4. Ваші контакти</legend>
+            <label class="field"><span>Ваше ім’я</span>
+              <input type="text" name="buyer_name" autocomplete="name" maxlength="80" required>
+            </label>
+            <label class="field"><span>Ваш WhatsApp</span>
+              <input type="tel" name="buyer_phone" autocomplete="tel" inputmode="tel" maxlength="40" required placeholder="+34 …">
+              <p class="hint">Напишемо сюди, щоб підтвердити замовлення.</p>
+            </label>
+          </fieldset>
 
-    <img src="../../assets/images/gift-certificate.jpg" alt="Подарунковий сертифікат Saged.club — кераміка з Корицею" class="cert-preview">
-    <p class="small muted center" style="margin-top: 1rem;">PDF надішлемо одразу після оплати — можна роздрукувати або надіслати онлайн</p>
-  </section>
-
-  <!-- FAQ -->
-  <section class="gift-section">
-    <p class="eyebrow">Питання</p>
-    <h2>Часто запитують</h2>
-
-    <div class="faq-list">
-      <div class="faq-item">
-        <p class="faq-q">У сертифіката є термін дії?</p>
-        <p class="faq-a">Ні. Отримувач сам обирає зручний четвер — у будь-який час. Єдина умова — попередити нас за 2–3 дні, щоб забронювати місце.</p>
-      </div>
-      <div class="faq-item">
-        <p class="faq-q">Як оплатити?</p>
-        <p class="faq-a">Напишіть нам у WhatsApp — надішлемо посилання на Stripe (картка) або реквізити для Bizum. Все безпечно, квитанція на пошту.</p>
-      </div>
-      <div class="faq-item">
-        <p class="faq-q">Що робити, якщо людина вже ліпила?</p>
-        <p class="faq-a">Чудово — група маленька (до 6 осіб), Кориця підлаштовує рівень під кожного. І новачки, і ті хто ліпив раніше — усі роблять щось своє.</p>
-      </div>
-      <div class="faq-item">
-        <p class="faq-q">Можна подарувати дітям?</p>
-        <p class="faq-a">Дорослі заняття — від 16 років. Для дітей 6–10 років у нас є окремі класи — напишіть і ми розкажемо про дитячу програму.</p>
-      </div>
-      <div class="faq-item">
-        <p class="faq-q">Коли заняття?</p>
-        <p class="faq-a">Кожного четверга — три слоти: 12:00–14:00, 15:00–17:00 і 19:00–21:00. Два заняття в один і той самий слот, з різницею в тиждень.</p>
+          <p class="form-error hidden" id="form-error" role="alert"></p>
+          <button class="btn btn--block" type="submit" id="pay-btn">Оплатити 60 € →</button>
+          <p class="pay-note">Безпечна оплата карткою через Stripe · чек прийде на пошту</p>
+        </form>
       </div>
     </div>
   </section>
 
-  <!-- CTA BOTTOM -->
-  <section class="gift-section" style="text-align: center; padding-bottom: 5rem;">
-    <h2>Готові подарувати?</h2>
-    <p class="lead" style="max-width: 34rem; margin: 0 auto 2rem;">Напишіть — допоможемо вибрати й надішлемо сертифікат того ж дня.</p>
-    <a href="https://wa.me/34605543300?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%21+%D0%A5%D0%BE%D1%87%D1%83+%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D0%B8+%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D1%83%D0%BD%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9+%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D1%96%D0%BA%D0%B0%D1%82" class="cta" target="_blank" rel="noopener">Написати у WhatsApp →</a>
-    <p class="small muted" style="margin-top: 1rem;">або <a href="https://instagram.com/saged.club" target="_blank" rel="noopener">в Instagram</a> · <a href="mailto:info@saged.club">info@saged.club</a></p>
+  <section class="section faq">
+    <div class="wrap">
+      <p class="eyebrow">Питання</p>
+      <h2 class="display">Часто питають</h2>
+      <details><summary>Чи потрібен досвід?</summary><p>Ні. Усе необхідне вже є в майстерні, а на занятті вам усе покажуть.</p></details>
+      <details><summary>Що входить у сертифікат?</summary><p>Два заняття: на першому — ліплення свого виробу, за тиждень — глазур. Після випалу готову кераміку можна забрати додому. Сертифікат на одного — 60 €, на двох — 120 €.</p></details>
+      <details><summary>Як отримувач обере дату?</summary><p>Отримувач пише нам у WhatsApp <a href="https://wa.me/34605543300?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%21%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D0%B5%20%D0%BF%D0%B8%D1%82%D0%B0%D0%BD%D0%BD%D1%8F%20%D1%89%D0%BE%D0%B4%D0%BE%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D1%83%D0%BD%D0%BA%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D1%96%D0%BA%D0%B0%D1%82%D0%B0" target="_blank" rel="noopener">+34 605 54 33 00</a>, і ми підбираємо зручний час.</p></details>
+      <details><summary>Де проходять заняття?</summary><p>У майстерні Saged.club у старому місті Валенсії: C/ de les Cuines, 8, Ciutat Vella.</p></details>
+    </div>
   </section>
 
+  <section class="contact">
+    <div class="wrap">
+      <h2 class="display">Залишилися питання?</h2>
+      <p>Напишіть нам — допоможемо обрати й усе розповімо.</p>
+      <a class="btn btn--wa" href="https://wa.me/34605543300?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%21%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D0%B5%20%D0%BF%D0%B8%D1%82%D0%B0%D0%BD%D0%BD%D1%8F%20%D1%89%D0%BE%D0%B4%D0%BE%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D1%83%D0%BD%D0%BA%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D1%96%D0%BA%D0%B0%D1%82%D0%B0" target="_blank" rel="noopener" data-cta="whatsapp">WhatsApp +34 605 54 33 00</a>
+    </div>
+  </section>
 </main>
 
-<footer class="footer">
-  <p><strong>Saged.club</strong></p>
-  <p class="muted">Місце, де можна сповільнитися, творити і&nbsp;з'єднуватися — через мистецтво, музику і&nbsp;роботу руками.</p>
-  <p class="muted">C/ de les Cuines, 8, Ciutat Vella, 46001 Valencia</p>
-  <p class="muted">WhatsApp <a href="https://wa.me/34605543300">+34 605 54 33 00</a> · <a href="mailto:info@saged.club">info@saged.club</a> · <a href="https://instagram.com/saged.club">@saged.club</a></p>
-  <p class="muted small">© 2026 Saged.club · <a href="../privacy.html">Конфіденційність</a> · <a href="../cookies.html">Cookies</a></p>
+<footer class="wrap">
+  Saged.club · C/ de les Cuines, 8, Ciutat Vella, 46001 Valencia · <a href="/ua/privacy.html">Конфіденційність</a> · <a href="/ua/cookies.html">Cookies</a>
 </footer>
 
-<script src="../../assets/script.js?v=20260921"></script>
+<div class="sticky" id="sticky"><a class="btn btn--block" href="#order" data-cta="sticky">Купити сертифікат · від 60 €</a></div>
+
+<div id="consent" class="consent" hidden>
+  <p>Допоможіть нам зрозуміти, що працює — дозволите аналітику? Лише статистика відвідувань, без рекламного стеження.</p>
+  <div class="consent__buttons">
+    <button id="consent-decline" class="btn-text" type="button">Не зараз</button>
+    <button id="consent-accept" class="btn-solid" type="button">Дозволити</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var API = 'https://api.saged.club/gift/checkout';
+  var PRICES = { '1': 60, '2': 120 };
+  var form = document.getElementById('gift-form');
+  var btn = document.getElementById('pay-btn');
+  var errBox = document.getElementById('form-error');
+  var contactField = document.getElementById('recipient-contact-field');
+  var contactInput = form.recipient_contact;
+
+  function selected(name) { var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+  function track(event, data) { try { if (window.fbq) window.fbq('track', event, data || {}); } catch (e) {} }
+
+  function refresh() {
+    btn.textContent = 'Оплатити ' + PRICES[selected('package')] + ' € →';
+    var send = selected('delivery') === 'send';
+    contactField.classList.toggle('hidden', !send);
+    contactInput.required = send;
+  }
+  form.addEventListener('change', refresh);
+  refresh();
+
+  function showError(msg, field) {
+    errBox.textContent = msg; errBox.classList.remove('hidden');
+    if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+  }
+  form.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); errBox.classList.add('hidden'); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errBox.classList.add('hidden');
+    var checks = [
+      [form.recipient_name, 'Напишіть ім’я отримувача.'],
+      [selected('delivery') === 'send' ? contactInput : null, 'Вкажіть WhatsApp або e-mail отримувача — туди надішлемо сертифікат.'],
+      [form.buyer_name, 'Напишіть ваше ім’я.'],
+      [form.buyer_phone, 'Вкажіть ваш WhatsApp — напишемо, щоб підтвердити замовлення.'],
+    ];
+    for (var i = 0; i < checks.length; i++) {
+      var f = checks[i][0];
+      if (f && !f.value.trim()) { showError(checks[i][1], f); return; }
+    }
+    var phoneDigits = form.buyer_phone.value.replace(/\D/g, '');
+    if (phoneDigits.length < 7) { showError('Перевірте номер WhatsApp — схоже, бракує цифр.', form.buyer_phone); return; }
+
+    var pkg = selected('package');
+    var payload = {
+      package: pkg,
+      delivery: selected('delivery'),
+      recipient_name: form.recipient_name.value.trim(),
+      recipient_contact: selected('delivery') === 'send' ? contactInput.value.trim() : '',
+      from_line: form.from_line.value.trim(),
+      buyer_name: form.buyer_name.value.trim(),
+      buyer_phone: form.buyer_phone.value.trim(),
+      lang: 'uk',
+    };
+    try { sessionStorage.setItem('saged_gift_form_uk', JSON.stringify(payload)); } catch (e) {}
+    btn.disabled = true; btn.textContent = 'Відкриваємо оплату…';
+    track('InitiateCheckout', { currency: 'EUR', value: PRICES[pkg], content_name: 'gift-certificate-uk-' + pkg });
+
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d.url) { window.location.href = res.d.url; return; }
+        throw new Error(res.d && res.d.error);
+      })
+      .catch(function () {
+        btn.disabled = false; refresh();
+        showError('Не вдалося відкрити оплату. Спробуйте ще раз або напишіть нам у WhatsApp +34 605 54 33 00.');
+      });
+  });
+
+  // Return from Stripe
+  var q = new URLSearchParams(location.search);
+  if (q.get('paid') === '1') {
+    document.getElementById('paid-banner').classList.remove('hidden');
+    try { sessionStorage.removeItem('saged_gift_form_uk'); } catch (e) {}
+    form.classList.add('hidden');
+    var value = PRICES[q.get('p')] || 60;
+    window.addEventListener('load', function () { track('Purchase', { currency: 'EUR', value: value, content_name: 'gift-certificate-uk' }); });
+    history.replaceState(null, '', location.pathname + '#order');
+    setTimeout(function () { document.getElementById('order').scrollIntoView(); }, 50);
+  } else if (q.get('cancelled') === '1') {
+    document.getElementById('cancel-banner').classList.remove('hidden');
+    try {
+      var saved = JSON.parse(sessionStorage.getItem('saged_gift_form_uk') || 'null');
+      if (saved) {
+        ['recipient_name', 'recipient_contact', 'from_line', 'buyer_name', 'buyer_phone'].forEach(function (k) { if (saved[k]) form[k].value = saved[k]; });
+        ['package', 'delivery'].forEach(function (k) { var r = form.querySelector('input[name="' + k + '"][value="' + saved[k] + '"]'); if (r) r.checked = true; });
+        refresh();
+      }
+    } catch (e) {}
+    history.replaceState(null, '', location.pathname + '#order');
+  }
+
+  // Sticky CTA on phones: show after the hero, hide while the form is on screen
+  var sticky = document.getElementById('sticky');
+  var order = document.getElementById('order');
+  var hero = document.querySelector('.hero');
+  if ('IntersectionObserver' in window) {
+    var heroVisible = true, orderVisible = false;
+    var update = function () { sticky.classList.toggle('show', !heroVisible && !orderVisible); };
+    new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; update(); }).observe(hero);
+    new IntersectionObserver(function (es) { orderVisible = es[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(order);
+  }
+})();
+</script>
+<script src="../../assets/script.js?v=20261202b" defer></script>
 </body>
 </html>

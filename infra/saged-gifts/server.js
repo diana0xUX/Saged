@@ -27,6 +27,17 @@ const PACKAGES = {
 }
 const DELIVERY = { send: "Отправить получателю", pickup: "Забрать распечатанный в студии" }
 
+// Per-language page + what the buyer sees on Stripe. Internal records/alerts stay in Russian.
+// Stripe Checkout has no Ukrainian, so "uk" uses locale "auto" (buyer's phone language, else English).
+const LANGS = {
+  ru: { page: "/gifts/", locale: "ru", forWord: "Для",
+        names: { "1": PACKAGES["1"].name, "2": PACKAGES["2"].name }, delivery: DELIVERY },
+  uk: { page: "/ua/gifts/", locale: "auto", forWord: "Для",
+        names: { "1": "Подарунковий сертифікат · 2 заняття керамікою · на одного",
+                 "2": "Подарунковий сертифікат · 2 заняття керамікою · на двох" },
+        delivery: { send: "Надіслати отримувачу", pickup: "Забрати надрукований у студії" } },
+}
+
 // ---------- helpers ----------
 const clean = (v, max = 120) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max)
 
@@ -103,6 +114,8 @@ async function checkout(req, res, origin) {
   const buyerName = clean(d.buyer_name, 80)
   const buyerPhone = clean(d.buyer_phone, 40)
   const fromLine = clean(d.from_line, 80)
+  const lang = LANGS[d.lang] ? d.lang : "ru"
+  const L = LANGS[lang]
 
   if (!pkg || !delivery || !recipientName || !buyerName || !buyerPhone)
     return send(res, 400, { error: "missing fields" }, origin)
@@ -118,18 +131,19 @@ async function checkout(req, res, origin) {
     buyer_name: buyerName,
     buyer_phone: buyerPhone,
     from_line: fromLine,
+    lang,
   }
   const params = {
     mode: "payment",
-    locale: "ru",
+    locale: L.locale,
     "adaptive_pricing[enabled]": "false",   // always charge in EUR (no local-currency conversion fee)
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "eur",
     "line_items[0][price_data][unit_amount]": String(pkg.amount),
-    "line_items[0][price_data][product_data][name]": pkg.name,
-    "line_items[0][price_data][product_data][description]": `Для: ${recipientName} · ${DELIVERY[delivery]}`,
-    success_url: `${SITE}/gifts/?paid=1&p=${d.package}`,
-    cancel_url: `${SITE}/gifts/?cancelled=1#order`,
+    "line_items[0][price_data][product_data][name]": L.names[d.package],
+    "line_items[0][price_data][product_data][description]": `${L.forWord}: ${recipientName} · ${L.delivery[delivery]}`,
+    success_url: `${SITE}${L.page}?paid=1&p=${d.package}`,
+    cancel_url: `${SITE}${L.page}?cancelled=1#order`,
     "payment_intent_data[description]": `Gift certificate ${pkg.label} for ${recipientName}`,
   }
   for (const [k, v] of Object.entries(meta)) {
@@ -138,7 +152,7 @@ async function checkout(req, res, origin) {
   }
   try {
     const s = await stripe("checkout/sessions", params)
-    console.log(`checkout created ${s.id} pkg=${d.package} delivery=${delivery}`)
+    console.log(`checkout created ${s.id} pkg=${d.package} delivery=${delivery} lang=${lang}`)
     send(res, 200, { url: s.url }, origin)
   } catch (e) {
     console.error("checkout", e.message)
@@ -226,13 +240,14 @@ async function recordGift(s) {
       Payment: "via link",
       "Booking Status": "Payed",
       Status: "Active",
-      Notes: `${DELIVERY[m.delivery] || m.delivery}${m.from_line ? ` · От: ${m.from_line}` : ""} · Stripe ${s.id}`,
+      Notes: `${DELIVERY[m.delivery] || m.delivery}${m.from_line ? ` · От: ${m.from_line}` : ""} · Язык страницы: ${m.lang === "uk" ? "украинский" : "русский"} · Stripe ${s.id}`,
   })
 
   await telegram(
     `🎁 Новый подарочный сертификат — €${amount}\n` +
     `Кому: ${m.recipient_name}${m.recipient_contact ? ` (${m.recipient_contact})` : ""}\n` +
     `Как передать: ${DELIVERY[m.delivery] || m.delivery}\n` +
+    `Язык страницы: ${m.lang === "uk" ? "🇺🇦 украинский" : "русский"}\n` +
     (m.from_line ? `От кого: ${m.from_line}\n` : "") +
     `Покупатель: ${m.buyer_name} · ${m.buyer_phone}${email ? ` · ${email}` : ""}`
   )
