@@ -27,6 +27,7 @@
       '/coworking': 'coworking', '/ua/coworking': 'coworking', '/en/coworking': 'coworking',
       '/events': 'events', '/ua/events': 'events', '/en/events': 'events',
       '/en': 'home-en', '/es': 'home-es',
+      '/gifts': 'gift-certificate',
     }[path];
     if (vc && window.fbq) fbq('track', 'ViewContent', { content_name: vc });
   }
