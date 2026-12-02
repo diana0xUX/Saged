@@ -122,6 +122,7 @@ async function checkout(req, res, origin) {
   const params = {
     mode: "payment",
     locale: "ru",
+    "adaptive_pricing[enabled]": "false",   // always charge in EUR (no local-currency conversion fee)
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "eur",
     "line_items[0][price_data][unit_amount]": String(pkg.amount),
