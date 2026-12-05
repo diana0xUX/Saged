@@ -13,20 +13,30 @@
 </header>
 <main style="max-width:42rem;margin:0 auto;padding:2rem 1.5rem 4rem">
 <h1>Cookies</h1>
-<p class="muted">Последнее обновление: 11 мая 2026</p>
+<p class="muted">Последнее обновление: 5 декабря 2026</p>
 
-<p><em>[Заглушка. Перед запуском заменим на финальный текст.]</em></p>
-
-<h2>Что мы используем</h2>
+<h2>Что работает всегда</h2>
 <ul>
-<li><strong>localStorage</strong> — запоминаем ваш выбор в баннере согласия (чтобы не показывать его снова). Никакого трекинга.</li>
-<li><strong>Meta Pixel</strong> — только если вы нажали «Согласиться». Используем для измерения эффективности рекламы. Можно отключить, очистив cookies браузера.</li>
+<li><strong>Ваш выбор в баннере</strong> — запоминаем его в браузере (localStorage), чтобы не спрашивать снова. Это не трекинг.</li>
+<li><strong>Plausible</strong> — считает посещения без cookies и без личных данных.</li>
 </ul>
 
-<h2>Как отозвать согласие</h2>
-<p>Очистите данные сайта в настройках браузера, и баннер появится снова.</p>
+<h2>Что включается только после «Разрешить»</h2>
+<ul>
+<li><strong>Meta Pixel (Facebook и Instagram)</strong> ставит cookies Meta (например, <code>_fbp</code>). С ним мы видим, какие объявления приводят на сайт и к покупкам, и можем показывать рекламу Saged.club тем, кто уже был на сайте.</li>
+<li>Если вы оформляете подарочный сертификат, Meta получает ваш номер телефона и имя в зашифрованном виде (хэш), чтобы связать покупку с рекламой.</li>
+</ul>
+<p>Если вы нажали «Не сейчас», Meta Pixel не загружается совсем, и сайт работает как обычно.</p>
+
+<h2>Оплата</h2>
+<p>Оплата проходит на странице Stripe. У Stripe свои cookies и своя политика конфиденциальности.</p>
+
+<h2>Как изменить выбор</h2>
+<p>Нажмите кнопку — баннер появится снова. Или очистите данные сайта в настройках браузера.</p>
+<p><button type="button" onclick="try{localStorage.removeItem('saged_consent_v1')}catch(e){};location.reload()" style="font:inherit;padding:.6rem 1.1rem;border-radius:999px;border:1px solid currentColor;background:transparent;cursor:pointer">Изменить выбор</button></p>
 
 <p style="margin-top:3rem"><a href="./">← На главную</a></p>
 </main>
+<script src="/assets/tracking.js?v=20261205" defer></script>
 </body>
 </html>

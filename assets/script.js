@@ -1,66 +1,19 @@
 // Saged.club — minimal client-side behavior
-// 1) Meta Pixel loads only after explicit consent.
-// 2) Cookie consent banner — softened: Accept dominant, Decline a muted
-//    text link. Friendlier copy.
+// 1)+2) Consent banner and Meta Pixel: see assets/tracking.js (loaded from here).
 // 3) WhatsApp/Telegram click handlers → fire Contact event (issue #86)
 // 4) Carousel + smooth-scroll polish
 
 (function () {
-  const PIXEL_ID = '1533639615120579'; // Saged.club Pixel
-  const KEY = 'saged_consent_v1';
-  const banner = document.getElementById('consent');
-  const accept = document.getElementById('consent-accept');
-  const decline = document.getElementById('consent-decline');
-
-  const current = localStorage.getItem(KEY);
-  if (!current && banner) banner.hidden = false;
-
-  if (current === 'accepted') loadPixel();
-
-  // ViewContent on Meta campaign landing pages — lets Meta build retargeting
-  // audiences from visitors who browsed but didn't contact yet.
-  function trackCurrentViewContent() {
-    const path = window.location.pathname.replace(/\/$/, '');
-    const vc = {
-      '/studio': 'studio-adult', '/ua/studio': 'studio-adult', '/en/studio': 'studio-adult',
-      '/kids': 'studio-kids', '/ua/kids': 'studio-kids', '/en/kids': 'studio-kids',
-      '/coworking': 'coworking', '/ua/coworking': 'coworking', '/en/coworking': 'coworking',
-      '/events': 'events', '/ua/events': 'events', '/en/events': 'events',
-      '/en': 'home-en', '/es': 'home-es',
-      '/gifts': 'gift-certificate', '/ua/gifts': 'gift-certificate-uk',
-    }[path];
-    if (vc && window.fbq) fbq('track', 'ViewContent', { content_name: vc });
+  // Consent banner + Meta Pixel live in /assets/tracking.js (one file for every page).
+  if (!window.__sagedTracking) {
+    const t = document.createElement('script');
+    t.src = '/assets/tracking.js?v=20261205';
+    document.body.appendChild(t);
   }
-  trackCurrentViewContent();
-
-  function loadPixel() {
-    if (window.fbq) return;
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    window.fbq('init', PIXEL_ID);
-    window.fbq('track', 'PageView');
-    trackCurrentViewContent();
-  }
-
-  function setConsent(value) {
-    localStorage.setItem(KEY, value);
-    if (banner) banner.hidden = true;
-    if (value === 'accepted') loadPixel();
-  }
-
-  accept && accept.addEventListener('click', () => setConsent('accepted'));
-  decline && decline.addEventListener('click', () => setConsent('declined'));
 
   // Click handlers on warm-channel CTAs → fire Pixel Contact event
   // so DM-led leads are visible to attribution (issue #86).
-  document.querySelectorAll('#book a[href*="wa.me"], #book a[href*="t.me"]').forEach(link => {
-    link.addEventListener('click', () => {
-      if (window.fbq) window.fbq('track', 'Contact', { content_name: 'booking-channel-click' });
-    });
-  });
+  // WhatsApp/Telegram clicks → Contact: handled for every link in tracking.js.
 
   document.querySelectorAll('a[href*="cal.com/"]').forEach(link => {
     link.addEventListener('click', () => {
