@@ -26,8 +26,10 @@ const PACKAGES = {
   "2": { amount: 12000, label: "на двоих", name: "Подарочный сертификат · 2 занятия керамикой · на двоих" },
 }
 // Handpan School gift: one trial lesson, Russian page only (Diana, 2026-12-05).
-const HANDPAN = { amount: 3000, label: "хэндпан · пробное занятие", page: "/gifts/handpan/",
-  name: "Подарочный сертификат · пробное занятие по хэндпану · 90 минут" }
+const HANDPAN = { amount: 3000, label: "хэндпан · пробное занятие",
+  page: { ru: "/gifts/handpan/", uk: "/ua/gifts/handpan/" },
+  name: { ru: "Подарочный сертификат · пробное занятие по хэндпану · 90 минут",
+          uk: "Подарунковий сертифікат · пробне заняття з хендпану · 90 хвилин" } }
 
 // Friends of Saged donations: fixed amounts only (euros).
 const DONATION_AMOUNTS = [5, 10, 20, 50, 100]
@@ -124,10 +126,10 @@ async function checkout(req, res, origin) {
   const buyerName = clean(d.buyer_name, 80)
   const buyerPhone = clean(d.buyer_phone, 40)
   const fromLine = clean(d.from_line, 80)
-  const lang = !handpan && LANGS[d.lang] ? d.lang : "ru"
+  const lang = LANGS[d.lang] ? d.lang : "ru"
   const L = LANGS[lang]
-  const itemName = handpan ? HANDPAN.name : L.names[d.package]
-  const page = handpan ? HANDPAN.page : L.page
+  const itemName = handpan ? HANDPAN.name[lang] : L.names[d.package]
+  const page = handpan ? HANDPAN.page[lang] : L.page
 
   if (!pkg || !delivery || !recipientName || !buyerName || !buyerPhone)
     return send(res, 400, { error: "missing fields" }, origin)
