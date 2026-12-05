@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Подарочный сертификат · пробное занятие по хэндпану · Saged.club Валенсия</title>
+<meta name="description" content="Подарите пробное занятие по игре на хэндпане в Валенсии: 90 минут, опыт не нужен, инструменты предоставляем. 30 €, оплата онлайн.">
+<meta property="og:title" content="Подарочный сертификат на хэндпан · Saged.club">
+<meta property="og:description" content="Пробное занятие по хэндпану в Валенсии. 90 минут, опыт не нужен. 30 € — оплата онлайн.">
+<meta property="og:image" content="https://saged.club/assets/images/handpan-gift-hero.jpg">
+<meta property="og:url" content="https://saged.club/gifts/handpan/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#F9F4ED">
+<link rel="canonical" href="https://saged.club/gifts/handpan/">
+<link rel="icon" type="image/png" href="../../assets/images/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'SagedCyr';
+    src: url('../../assets/fonts/saged-display-cyrillic-v1.403.woff') format('woff');
+    font-display: swap;
+  }
+  :root {
+    --bg: #F9F4ED;
+    --sand: #F1E9DA;
+    --ink: #2A2520;
+    --muted: #6B5F54;
+    --terracotta: #9F4D2D;
+    --orange: #FF7A23;
+    --line: #E1D6C5;
+    --white: #FFFDF9;
+    --danger: #A3341F;
+    --max: 1080px;
+    --gutter: 16px;
+  }
+  @media (min-width: 720px) { :root { --gutter: 32px; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 16px/1.6 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--terracotta); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .display { font-family: 'SagedCyr', 'Inter', sans-serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1.02; margin: 0; }
+  .eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--terracotta); margin: 0 0 0.75rem; }
+
+  /* Header */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 14px; padding-bottom: 14px; }
+  .top img { width: 88px; height: auto; }
+  .top a.wa-mini { font-size: 0.9rem; font-weight: 500; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 0.9rem; background: var(--white); white-space: nowrap; }
+
+  /* Hero */
+  .hero { display: grid; gap: 1.5rem; padding-top: 0.5rem; padding-bottom: 2.5rem; }
+  .hero > *, .order__grid > *, .steps > * { min-width: 0; }
+  .hero h1 { font-size: clamp(1.9rem, 7.4vw, 3rem); overflow-wrap: normal; }
+  .hero h1 em { font-style: normal; color: var(--orange); }
+  .hero .lead { font-size: 1.08rem; color: var(--muted); margin: 1rem 0 1.5rem; max-width: 34rem; }
+  .prices { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .price-pill { background: var(--sand); border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.95rem; }
+  .price-pill b { color: var(--terracotta); font-weight: 600; }
+  .hero__photo { border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--sand); }
+  .hero__photo img { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 860px) {
+    .hero { grid-template-columns: 1.05fr 1fr; align-items: center; gap: 3rem; padding-top: 2rem; padding-bottom: 4rem; }
+    .hero__photo { aspect-ratio: 4 / 5; }
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    background: var(--terracotta); color: var(--white); border: 0; border-radius: 999px;
+    font: 600 1rem/1 'Inter', sans-serif; padding: 1.05rem 1.6rem; min-height: 52px;
+    text-decoration: none; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover { background: var(--ink); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.6; cursor: progress; }
+  .btn--block { width: 100%; }
+
+  /* Steps */
+  .section { padding: 3rem 0; border-top: 1px solid var(--line); }
+  .section h2 { font-size: clamp(1.7rem, 6.6vw, 2.8rem); margin-bottom: 1.5rem; overflow-wrap: break-word; }
+  .steps { display: grid; gap: 1rem; counter-reset: step; }
+  .step { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem 1.25rem 1.25rem 4.25rem; position: relative; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 1.1rem; top: 1.1rem; width: 2.2rem; height: 2.2rem; border-radius: 50%;
+    background: var(--orange); color: var(--white); font-weight: 600; display: grid; place-items: center;
+  }
+  .step h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+  .step p { margin: 0; color: var(--muted); }
+  .note { margin: 1.25rem 0 0; color: var(--muted); }
+  @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+
+  /* Order form */
+  .order { background: var(--sand); padding: 3rem 0; scroll-margin-top: 0; }
+  .order__grid { display: grid; gap: 2rem; }
+  .order__grid { grid-template-areas: 'intro' 'form' 'cert'; }
+  .order__intro { grid-area: intro; } .order__form { grid-area: form; } .order__cert { grid-area: cert; margin: 0; }
+  @media (min-width: 860px) { .order__grid { grid-template-columns: 0.8fr 1.2fr; grid-template-areas: 'intro form' 'cert form'; grid-template-rows: auto 1fr; align-items: start; row-gap: 1rem; } }
+  @media (min-width: 860px) { .order__cert { align-self: start; } }
+  .order h2 { font-size: clamp(1.7rem, 6.6vw, 2.8rem); margin-bottom: 0.75rem; overflow-wrap: break-word; }
+  .order__intro p { color: var(--muted); margin: 0 0 1rem; }
+  .cert-card { max-width: 420px; margin: 0 auto; background: var(--white); border: 1.5px solid var(--terracotta); border-radius: 14px; padding: 1.75rem 1.5rem; outline: 1px dashed var(--line); outline-offset: -10px; text-align: center; }
+  .cert-card p { margin: 0; }
+  .cert-card__brand { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; color: var(--muted); }
+  .cert-card__kind { margin-top: 1.1rem !important; color: var(--terracotta); font-weight: 600; }
+  .cert-card__title { font-size: clamp(1.8rem, 7vw, 2.4rem); margin-top: 0.4rem !important; color: var(--ink); }
+  .cert-card__meta { margin-top: 0.75rem !important; color: var(--muted); font-size: 0.95rem; }
+  .cert-card__for { margin-top: 1.25rem !important; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  .cert-card__for span { color: var(--muted); font-style: italic; }
+  form { background: var(--white); border-radius: 16px; padding: 1.25rem; border: 1px solid var(--line); }
+  @media (min-width: 720px) { form { padding: 2rem; } }
+  fieldset { border: 0; margin: 0 0 1.5rem; padding: 0; min-width: 0; }
+  legend { font-weight: 600; font-size: 1.02rem; margin-bottom: 0.75rem; padding: 0; }
+  .choices { display: grid; gap: 0.6rem; }
+  .choices--2 { grid-template-columns: 1fr 1fr; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .choice span {
+    display: block; border: 1.5px solid var(--line); border-radius: 12px; padding: 0.85rem 1rem;
+    background: var(--bg); cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    min-height: 52px;
+  }
+  .choice b { display: block; font-size: 1.35rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
+  .choice small { display: block; color: var(--muted); font-size: 0.88rem; line-height: 1.35; }
+  .choice strong { font-weight: 600; display: block; line-height: 1.35; }
+  .choice input:checked + span { border-color: var(--terracotta); background: #FBEFE6; }
+  .choice input:focus-visible + span { outline: 3px solid rgba(159,77,45,0.35); outline-offset: 2px; }
+  label.field { display: block; margin-bottom: 1rem; }
+  label.field > span { display: block; font-size: 0.92rem; font-weight: 500; margin-bottom: 0.35rem; }
+  label.field > span small { font-weight: 400; color: var(--muted); }
+  input[type=text], input[type=tel] {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+    background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 0.8rem 0.9rem; min-height: 50px;
+  }
+  input[type=text]:focus, input[type=tel]:focus { outline: none; border-color: var(--terracotta); background: var(--white); }
+  input[aria-invalid=true] { border-color: var(--danger); }
+  .hint { font-size: 0.85rem; color: var(--muted); margin: 0.35rem 0 0; }
+  .hidden { display: none !important; }
+  .form-error { color: var(--danger); font-size: 0.92rem; margin: 0 0 1rem; }
+  .pay-note { font-size: 0.85rem; color: var(--muted); text-align: center; margin: 0.85rem 0 0; }
+
+  /* Banners */
+  .banner { border-radius: 14px; padding: 1.25rem 1.25rem; margin: 0 0 1.5rem; }
+  .banner--ok { background: var(--white); border: 1.5px solid var(--terracotta); }
+  .banner--ok h2 { font-size: clamp(1.6rem, 6vw, 2.4rem); margin: 0 0 0.5rem; overflow-wrap: break-word; }
+  .banner--ok p { margin: 0 0 0.5rem; }
+  .banner--info { background: var(--white); border: 1px solid var(--line); }
+
+  /* FAQ */
+  .faq details { border-top: 1px solid var(--line); padding: 1rem 0; }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; color: var(--terracotta); font-size: 1.3rem; line-height: 1; }
+  .faq details[open] summary::after { content: '–'; }
+  .faq p { margin: 0.6rem 0 0; color: var(--muted); }
+
+  /* Contact */
+  .contact { text-align: center; padding: 3rem 0; border-top: 1px solid var(--line); }
+  .contact h2 { font-size: clamp(1.7rem, 6.6vw, 2.6rem); margin-bottom: 0.75rem; overflow-wrap: break-word; }
+  .contact p { color: var(--muted); margin: 0 0 1.25rem; }
+  .btn--wa { background: #1F7A4D; }
+  .btn--wa:hover { background: var(--ink); }
+
+  footer { padding: 2rem 0 6rem; font-size: 0.85rem; color: var(--muted); }
+  footer a { color: var(--muted); }
+
+  /* Sticky mobile CTA */
+  .sticky {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+    background: rgba(249,244,237,0.96); border-top: 1px solid var(--line); backdrop-filter: blur(6px);
+    transform: translateY(110%); transition: transform 0.2s ease;
+  }
+  .sticky.show { transform: none; }
+  @media (min-width: 860px) { .sticky { display: none; } }
+
+  /* Consent banner (Meta Pixel only after "Разрешить") */
+  .consent { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); width: calc(100% - 2rem); max-width: 28rem;
+    background: var(--ink); color: var(--bg); padding: 1.1rem 1.25rem; border-radius: 12px; font-size: 0.9rem; z-index: 999; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+  .consent p { margin: 0 0 0.9rem; }
+  .consent__buttons { display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap; }
+  .consent button { font: inherit; cursor: pointer; border-radius: 999px; padding: 0.55rem 1rem; border: 1px solid currentColor; background: transparent; color: inherit; }
+  .consent .btn-solid { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+</style>
+<script defer data-domain="saged.club" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+
+<header class="wrap top">
+  <a href="/" aria-label="Saged.club — на главную"><img src="../../assets/images/logo-saged-club.svg" alt="Saged.club" width="88" height="40"></a>
+  <a class="wa-mini" href="https://wa.me/34605543300?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D1%80%D0%BE%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%20%D0%BD%D0%B0%20%D1%85%D1%8D%D0%BD%D0%B4%D0%BF%D0%B0%D0%BD" target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <p class="eyebrow">Подарочный сертификат</p>
+      <h1 class="display">Подарите не вещь, а&nbsp;<em>впечатление</em></h1>
+      <p class="lead">Пробное занятие по игре на хэндпане — познакомиться с&nbsp;удивительным инструментом, почувствовать его мягкое звучание и&nbsp;сыграть свою первую мелодию.</p>
+      <div class="prices">
+        <span class="price-pill">Пробное занятие · 90 минут — <b>30 €</b></span>
+      </div>
+      <a class="btn" href="#order" data-cta="hero">Купить сертификат</a>
+    </div>
+    <div class="hero__photo">
+      <img src="../../assets/images/handpan-gift-hero.jpg" alt="Денис играет на хэндпане в Saged.club" width="960" height="1200" loading="eager">
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Что внутри</p>
+      <h2 class="display">90 минут погружения в&nbsp;музыку</h2>
+      <div class="steps">
+        <div class="step"><h3>Знакомство с инструментом</h3><p>Преподаватель Денис покажет, как устроен хэндпан и как извлекать звук.</p></div>
+        <div class="step"><h3>Мягкое звучание</h3><p>Можно попробовать разные инструменты и почувствовать их резонанс.</p></div>
+        <div class="step"><h3>Первая мелодия</h3><p>К концу занятия получатель сыграет свою первую мелодию.</p></div>
+      </div>
+      <p class="note">Музыкальный опыт не нужен. Инструменты предоставляем. Группа — до пяти человек, SAGED CLUB в историческом центре Валенсии.</p>
+    </div>
+  </section>
+
+  <section class="order" id="order">
+    <div class="wrap order__grid">
+      <div class="order__intro">
+        <p class="eyebrow">Оформление</p>
+        <h2 class="display">Купить сертификат</h2>
+        <p>Заполните пару полей и оплатите картой. Сертификат отправим получателю или распечатаем — заберёте в студии.</p>
+      </div>
+      <figure class="order__cert" aria-label="Подарочный сертификат на пробное занятие по хэндпану">
+        <div class="cert-card">
+          <p class="cert-card__brand">SAGED CLUB · VALENCIA</p>
+          <p class="cert-card__kind">Подарочный сертификат</p>
+          <p class="display cert-card__title">Пробное занятие по&nbsp;хэндпану</p>
+          <p class="cert-card__meta">90 минут · инструменты предоставляем</p>
+          <p class="cert-card__for">Для: <span>имя получателя</span></p>
+        </div>
+      </figure>
+
+      <div class="order__form">
+        <div id="paid-banner" class="banner banner--ok hidden" role="status">
+          <h2 class="display">Спасибо! Оплата прошла</h2>
+          <p>Мы получили ваш заказ и напишем вам в WhatsApp, чтобы всё подтвердить. Чек Stripe придёт на почту.</p>
+          <p>Если остались вопросы — <a href="https://wa.me/34605543300?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D1%80%D0%BE%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%20%D0%BD%D0%B0%20%D1%85%D1%8D%D0%BD%D0%B4%D0%BF%D0%B0%D0%BD" target="_blank" rel="noopener">напишите нам в WhatsApp</a>.</p>
+        </div>
+        <div id="cancel-banner" class="banner banner--info hidden" role="status">
+          Оплата не завершена — деньги не списаны. Можно попробовать ещё раз ниже.
+        </div>
+
+        <form id="gift-form" novalidate>
+          <fieldset>
+            <legend>1. Сертификат</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="package" value="h" checked><span><b>30 €</b><small>пробное занятие по хэндпану · 90 минут</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Кому дарите</legend>
+            <label class="field"><span>Имя получателя</span>
+              <input type="text" name="recipient_name" autocomplete="off" maxlength="80" required placeholder="Например, Анна">
+            </label>
+            <label class="field"><span>От кого <small>(подпишем на сертификате, по желанию)</small></span>
+              <input type="text" name="from_line" autocomplete="off" maxlength="80" placeholder="Например, от Маши">
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Как передать сертификат</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="delivery" value="send" checked><span><strong>Отправить получателю</strong><small>Пришлём сертификат в WhatsApp или на почту</small></span></label>
+              <label class="choice"><input type="radio" name="delivery" value="pickup"><span><strong>Заберу распечатанный в студии</strong><small>C/ de les Cuines, 8 — договоримся о времени в WhatsApp</small></span></label>
+            </div>
+            <label class="field" id="recipient-contact-field" style="margin-top:1rem">
+              <span>WhatsApp или e-mail получателя</span>
+              <input type="text" name="recipient_contact" autocomplete="off" maxlength="120" placeholder="+34 … или name@mail.com">
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>4. Ваши контакты</legend>
+            <label class="field"><span>Ваше имя</span>
+              <input type="text" name="buyer_name" autocomplete="name" maxlength="80" required>
+            </label>
+            <label class="field"><span>Ваш WhatsApp</span>
+              <input type="tel" name="buyer_phone" autocomplete="tel" inputmode="tel" maxlength="40" required placeholder="+34 …">
+              <p class="hint">Напишем сюда, чтобы подтвердить заказ.</p>
+            </label>
+          </fieldset>
+
+          <p class="form-error hidden" id="form-error" role="alert"></p>
+          <button class="btn btn--block" type="submit" id="pay-btn">Оплатить 30 € →</button>
+          <p class="pay-note">Безопасная оплата картой через Stripe · чек придёт на почту</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq">
+    <div class="wrap">
+      <p class="eyebrow">Вопросы</p>
+      <h2 class="display">Часто спрашивают</h2>
+      <details><summary>Нужен ли музыкальный опыт?</summary><p>Нет. Занятие подходит для тех, кто никогда не играл. Инструменты предоставляем — брать с собой ничего не нужно.</p></details>
+      <details><summary>Что входит в сертификат?</summary><p>Одно пробное групповое занятие по хэндпану с преподавателем Денисом, 90 минут. В группе — до пяти человек. Стоимость — 30 €.</p></details>
+      <details><summary>Когда проходят занятия?</summary><p>Школа хэндпана работает по воскресеньям, занятие начинается в 12:00. Подробнее — на странице <a href="/handpan/">школы хэндпана</a>.</p></details>
+      <details><summary>Как получатель выберет дату?</summary><p>Получатель пишет нам в WhatsApp <a href="https://wa.me/34605543300?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D1%80%D0%BE%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%20%D0%BD%D0%B0%20%D1%85%D1%8D%D0%BD%D0%B4%D0%BF%D0%B0%D0%BD" target="_blank" rel="noopener">+34 605 54 33 00</a>, и мы записываем его на удобное воскресенье.</p></details>
+      <details><summary>Где проходят занятия?</summary><p>В SAGED CLUB в историческом центре Валенсии: C/ de les Cuines, 8, Ciutat Vella.</p></details>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <h2 class="display">Остались вопросы?</h2>
+      <p>Напишите нам — поможем выбрать и всё расскажем.</p>
+      <a class="btn btn--wa" href="https://wa.me/34605543300?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D1%80%D0%BE%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%20%D0%BD%D0%B0%20%D1%85%D1%8D%D0%BD%D0%B4%D0%BF%D0%B0%D0%BD" target="_blank" rel="noopener" data-cta="whatsapp">WhatsApp +34 605 54 33 00</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  Saged.club · C/ de les Cuines, 8, Ciutat Vella, 46001 Valencia · <a href="/privacy.html">Privacy</a> · <a href="/cookies.html">Cookies</a>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn btn--block" href="#order" data-cta="sticky">Купить сертификат · 30 €</a></div>
+
+<div id="consent" class="consent" hidden>
+  <p>Помогите нам понять, что работает — разрешите аналитику? Только статистика посещений, без рекламной слежки.</p>
+  <div class="consent__buttons">
+    <button id="consent-decline" class="btn-text" type="button">Не сейчас</button>
+    <button id="consent-accept" class="btn-solid" type="button">Разрешить</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var API = 'https://api.saged.club/gift/checkout';
+  var PRICES = { 'h': 30 };
+  var form = document.getElementById('gift-form');
+  var btn = document.getElementById('pay-btn');
+  var errBox = document.getElementById('form-error');
+  var contactField = document.getElementById('recipient-contact-field');
+  var contactInput = form.recipient_contact;
+
+  function selected(name) { var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+  function track(event, data) { try { if (window.fbq) window.fbq('track', event, data || {}); } catch (e) {} }
+
+  function refresh() {
+    btn.textContent = 'Оплатить ' + PRICES[selected('package')] + ' € →';
+    var send = selected('delivery') === 'send';
+    contactField.classList.toggle('hidden', !send);
+    contactInput.required = send;
+  }
+  form.addEventListener('change', refresh);
+  refresh();
+  var certFor = document.querySelector('.cert-card__for span');
+  function certName() { if (certFor) certFor.textContent = form.recipient_name.value.trim() || 'имя получателя'; }
+  form.recipient_name.addEventListener('input', certName);
+
+  function showError(msg, field) {
+    errBox.textContent = msg; errBox.classList.remove('hidden');
+    if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+  }
+  form.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); errBox.classList.add('hidden'); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errBox.classList.add('hidden');
+    var checks = [
+      [form.recipient_name, 'Напишите имя получателя.'],
+      [selected('delivery') === 'send' ? contactInput : null, 'Укажите WhatsApp или e-mail получателя — туда отправим сертификат.'],
+      [form.buyer_name, 'Напишите ваше имя.'],
+      [form.buyer_phone, 'Укажите ваш WhatsApp — напишем, чтобы подтвердить заказ.'],
+    ];
+    for (var i = 0; i < checks.length; i++) {
+      var f = checks[i][0];
+      if (f && !f.value.trim()) { showError(checks[i][1], f); return; }
+    }
+    var phoneDigits = form.buyer_phone.value.replace(/\D/g, '');
+    if (phoneDigits.length < 7) { showError('Проверьте номер WhatsApp — похоже, не хватает цифр.', form.buyer_phone); return; }
+
+    var pkg = selected('package');
+    var payload = {
+      product: 'handpan',
+      package: pkg,
+      delivery: selected('delivery'),
+      recipient_name: form.recipient_name.value.trim(),
+      recipient_contact: selected('delivery') === 'send' ? contactInput.value.trim() : '',
+      from_line: form.from_line.value.trim(),
+      buyer_name: form.buyer_name.value.trim(),
+      buyer_phone: form.buyer_phone.value.trim(),
+    };
+    try { sessionStorage.setItem('saged_gift_handpan_form', JSON.stringify(payload)); } catch (e) {}
+    btn.disabled = true; btn.textContent = 'Открываем оплату…';
+    track('InitiateCheckout', { currency: 'EUR', value: PRICES[pkg], content_name: 'gift-certificate-handpan' });
+
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d.url) { window.location.href = res.d.url; return; }
+        throw new Error(res.d && res.d.error);
+      })
+      .catch(function () {
+        btn.disabled = false; refresh();
+        showError('Не получилось открыть оплату. Попробуйте ещё раз или напишите нам в WhatsApp +34 605 54 33 00.');
+      });
+  });
+
+  // Return from Stripe
+  var q = new URLSearchParams(location.search);
+  if (q.get('paid') === '1') {
+    document.getElementById('paid-banner').classList.remove('hidden');
+    try { sessionStorage.removeItem('saged_gift_handpan_form'); } catch (e) {}
+    form.classList.add('hidden');
+    var value = 30;
+    window.addEventListener('load', function () { track('Purchase', { currency: 'EUR', value: value, content_name: 'gift-certificate-handpan' }); });
+    history.replaceState(null, '', location.pathname + '#order');
+    setTimeout(function () { document.getElementById('order').scrollIntoView(); }, 50);
+  } else if (q.get('cancelled') === '1') {
+    document.getElementById('cancel-banner').classList.remove('hidden');
+    try {
+      var saved = JSON.parse(sessionStorage.getItem('saged_gift_handpan_form') || 'null');
+      if (saved) {
+        ['recipient_name', 'recipient_contact', 'from_line', 'buyer_name', 'buyer_phone'].forEach(function (k) { if (saved[k]) form[k].value = saved[k]; });
+        ['package', 'delivery'].forEach(function (k) { var r = form.querySelector('input[name="' + k + '"][value="' + saved[k] + '"]'); if (r) r.checked = true; });
+        refresh(); certName();
+      }
+    } catch (e) {}
+    history.replaceState(null, '', location.pathname + '#order');
+  }
+
+  // Sticky CTA on phones: show after the hero, hide while the form is on screen
+  var sticky = document.getElementById('sticky');
+  var order = document.getElementById('order');
+  var hero = document.querySelector('.hero');
+  if ('IntersectionObserver' in window) {
+    var heroVisible = true, orderVisible = false;
+    var update = function () { sticky.classList.toggle('show', !heroVisible && !orderVisible); };
+    new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; update(); }).observe(hero);
+    new IntersectionObserver(function (es) { orderVisible = es[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(order);
+  }
+})();
+</script>
+<script src="../../assets/script.js?v=20261202" defer></script>
+</body>
+</html>

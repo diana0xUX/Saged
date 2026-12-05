@@ -25,6 +25,14 @@ const PACKAGES = {
   "1": { amount: 6000, label: "на одного", name: "Подарочный сертификат · 2 занятия керамикой · на одного" },
   "2": { amount: 12000, label: "на двоих", name: "Подарочный сертификат · 2 занятия керамикой · на двоих" },
 }
+// Handpan School gift: one trial lesson, Russian page only (Diana, 2026-12-05).
+const HANDPAN = { amount: 3000, label: "хэндпан · пробное занятие", page: "/gifts/handpan/",
+  name: "Подарочный сертификат · пробное занятие по хэндпану · 90 минут" }
+
+// Friends of Saged donations: fixed amounts only (euros).
+const DONATION_AMOUNTS = [5, 10, 20, 50, 100]
+const DONATION_PAGES = { ru: "/friends/", draft: "/drafts/friends-ru.html" }
+
 const DELIVERY = { send: "Отправить получателю", pickup: "Забрать распечатанный в студии" }
 
 // Per-language page + what the buyer sees on Stripe. Internal records/alerts stay in Russian.
@@ -107,15 +115,19 @@ async function checkout(req, res, origin) {
   let d
   try { d = JSON.parse(await readBody(req)) } catch { return send(res, 400, { error: "bad request" }, origin) }
 
-  const pkg = PACKAGES[d.package]
+  const handpan = d.product === "handpan"
+  const pkg = handpan ? HANDPAN : PACKAGES[d.package]
+  const pkgKey = handpan ? "h" : d.package
   const delivery = DELIVERY[d.delivery] ? d.delivery : null
   const recipientName = clean(d.recipient_name, 80)
   const recipientContact = clean(d.recipient_contact, 120)
   const buyerName = clean(d.buyer_name, 80)
   const buyerPhone = clean(d.buyer_phone, 40)
   const fromLine = clean(d.from_line, 80)
-  const lang = LANGS[d.lang] ? d.lang : "ru"
+  const lang = !handpan && LANGS[d.lang] ? d.lang : "ru"
   const L = LANGS[lang]
+  const itemName = handpan ? HANDPAN.name : L.names[d.package]
+  const page = handpan ? HANDPAN.page : L.page
 
   if (!pkg || !delivery || !recipientName || !buyerName || !buyerPhone)
     return send(res, 400, { error: "missing fields" }, origin)
@@ -124,7 +136,8 @@ async function checkout(req, res, origin) {
 
   const meta = {
     kind: "gift",
-    package: d.package,
+    product: handpan ? "handpan" : "ceramics",
+    package: pkgKey,
     recipient_name: recipientName,
     recipient_contact: delivery === "send" ? recipientContact : "",
     delivery,
@@ -140,11 +153,11 @@ async function checkout(req, res, origin) {
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "eur",
     "line_items[0][price_data][unit_amount]": String(pkg.amount),
-    "line_items[0][price_data][product_data][name]": L.names[d.package],
+    "line_items[0][price_data][product_data][name]": itemName,
     "line_items[0][price_data][product_data][description]": `${L.forWord}: ${recipientName} · ${L.delivery[delivery]}`,
-    success_url: `${SITE}${L.page}?paid=1&p=${d.package}`,
-    cancel_url: `${SITE}${L.page}?cancelled=1#order`,
-    "payment_intent_data[description]": `Gift certificate ${pkg.label} for ${recipientName}`,
+    success_url: `${SITE}${page}?paid=1&p=${pkgKey}`,
+    cancel_url: `${SITE}${page}?cancelled=1#order`,
+    "payment_intent_data[description]": `Gift certificate ${handpan ? "handpan trial lesson" : pkg.label} for ${recipientName}`,
   }
   for (const [k, v] of Object.entries(meta)) {
     params[`metadata[${k}]`] = v
@@ -152,12 +165,68 @@ async function checkout(req, res, origin) {
   }
   try {
     const s = await stripe("checkout/sessions", params)
-    console.log(`checkout created ${s.id} pkg=${d.package} delivery=${delivery} lang=${lang}`)
+    console.log(`checkout created ${s.id} pkg=${pkgKey} delivery=${delivery} lang=${lang}`)
     send(res, 200, { url: s.url }, origin)
   } catch (e) {
     console.error("checkout", e.message)
     send(res, 502, { error: "payment unavailable" }, origin)
   }
+}
+
+async function donate(req, res, origin) {
+  let d
+  try { d = JSON.parse(await readBody(req)) } catch { return send(res, 400, { error: "bad request" }, origin) }
+  const amount = Number(d.amount)
+  if (!DONATION_AMOUNTS.includes(amount)) return send(res, 400, { error: "bad amount" }, origin)
+  const monthly = d.mode === "month"
+  const page = DONATION_PAGES[d.page] || DONATION_PAGES.ru
+  const base = origin && origin.startsWith("http://") ? origin : SITE   // local preview returns to localhost
+  const meta = { kind: "donation", amount: String(amount), mode: monthly ? "month" : "once", lang: "ru" }
+  const params = {
+    mode: monthly ? "subscription" : "payment",
+    locale: "ru",
+    "adaptive_pricing[enabled]": "false",
+    "line_items[0][quantity]": "1",
+    "line_items[0][price_data][currency]": "eur",
+    "line_items[0][price_data][unit_amount]": String(amount * 100),
+    "line_items[0][price_data][product_data][name]": monthly ? "Друзья Saged · ежемесячная поддержка" : "Друзья Saged · пожертвование",
+    "line_items[0][price_data][product_data][description]": "Asociación Cultural Saged · керамическая мастерская в Валенсии",
+    success_url: `${base}${page}?thanks=1&a=${amount}&m=${monthly ? "month" : "once"}`,
+    cancel_url: `${base}${page}?cancelled=1#donate`,
+  }
+  if (monthly) params["line_items[0][price_data][recurring][interval]"] = "month"
+  else params["payment_intent_data[description]"] = `Donation · Friends of Saged · €${amount}`
+  for (const [k, v] of Object.entries(meta)) {
+    params[`metadata[${k}]`] = v
+    params[monthly ? `subscription_data[metadata][${k}]` : `payment_intent_data[metadata][${k}]`] = v
+  }
+  try {
+    const s = await stripe("checkout/sessions", params)
+    console.log(`donation checkout ${s.id} €${amount} ${meta.mode}`)
+    send(res, 200, { url: s.url }, origin)
+  } catch (e) {
+    console.error("donate", e.message)
+    send(res, 502, { error: "payment unavailable" }, origin)
+  }
+}
+
+async function recordDonation({ externalId, amount, date, name, email, monthly, renewal }) {
+  if (await exists(MONEY_TABLE, `(External ID,eq,${externalId})`)) { console.log(`donation ${externalId} already recorded`); return }
+  await nocoInsert(MONEY_TABLE, {
+    Title: `Пожертвование · Друзья Saged${monthly ? " · ежемесячно" : ""}`,
+    Date: date,
+    Amount: amount,
+    Type: "Income",
+    Group: "Other income",
+    Channel: "Stripe",
+    Who: name || email || "",
+    Status: "Received",
+    Source: "Friends of Saged (Stripe Checkout)",
+    "External ID": externalId,
+    Notes: `Donation${monthly ? (renewal ? " · monthly renewal" : " · monthly, first payment") : " · one-off"} · gross, before Stripe fees${email ? ` · ${email}` : ""}`,
+  })
+  await telegram(`💛 ${renewal ? "Ежемесячное пожертвование продлено" : "Новое пожертвование"} — €${amount}${monthly ? " в месяц" : ""}\nОт: ${name || "—"}${email ? ` · ${email}` : ""}`)
+  console.log(`donation recorded ${externalId} €${amount}`)
 }
 
 async function webhook(req, res) {
@@ -167,8 +236,30 @@ async function webhook(req, res) {
     console.error("webhook signature", e.message); res.writeHead(400); return res.end("bad signature")
   }
   const evt = JSON.parse(raw)
+
+  // Monthly donation renewals (the first month is handled by checkout.session.completed)
+  if (evt.type === "invoice.paid") {
+    const inv = evt.data.object
+    const m = inv.subscription_details?.metadata || inv.parent?.subscription_details?.metadata || {}
+    if (m.kind !== "donation" || inv.billing_reason !== "subscription_cycle") { res.writeHead(200); return res.end("ignored") }
+    try {
+      await recordDonation({ externalId: inv.id, amount: (inv.amount_paid || 0) / 100, date: new Date(inv.created * 1000).toISOString().slice(0, 10),
+        name: inv.customer_name, email: inv.customer_email, monthly: true, renewal: true })
+      res.writeHead(200); return res.end("ok")
+    } catch (e) { console.error("record renewal", e.message); res.writeHead(500); return res.end("retry") }
+  }
+
   if (evt.type !== "checkout.session.completed") { res.writeHead(200); return res.end("ignored") }
   const s = evt.data.object
+  if (s.metadata?.kind === "donation") {
+    if (s.payment_status !== "paid") { res.writeHead(200); return res.end("not paid") }
+    try {
+      await recordDonation({ externalId: s.invoice || s.payment_intent || s.id, amount: (s.amount_total || 0) / 100,
+        date: new Date(s.created * 1000).toISOString().slice(0, 10), name: s.customer_details?.name, email: s.customer_details?.email,
+        monthly: s.mode === "subscription", renewal: false })
+      res.writeHead(200); return res.end("ok")
+    } catch (e) { console.error("record donation", e.message); res.writeHead(500); return res.end("retry") }
+  }
   if (s.metadata?.kind !== "gift") { res.writeHead(200); return res.end("not a gift") }
   if (s.payment_status !== "paid") { res.writeHead(200); return res.end("not paid") }
 
@@ -205,7 +296,8 @@ async function recordGift(s) {
   const pi = s.payment_intent || s.id
   const date = new Date(s.created * 1000).toISOString().slice(0, 10)
   const email = s.customer_details?.email || ""
-  const pkgLabel = PACKAGES[m.package]?.label || m.package
+  const handpan = m.product === "handpan"
+  const pkgLabel = handpan ? HANDPAN.label : (PACKAGES[m.package]?.label || m.package)
 
   // Every step is idempotent, because Stripe retries and can deliver an event twice.
   // 1) Money row (keyed by payment intent)
@@ -215,11 +307,11 @@ async function recordGift(s) {
       Date: date,
       Amount: amount,
       Type: "Income",
-      Group: "Ceramic classes",
+      Group: handpan ? "Other income" : "Ceramic classes",
       Channel: "Stripe",
       Who: m.buyer_name,
       Status: "Received",
-      Source: "Gift landing (Stripe Checkout)",
+      Source: handpan ? "Handpan gift landing (Stripe Checkout)" : "Gift landing (Stripe Checkout)",
       "External ID": pi,
       Notes: "Gross amount, before Stripe fees",
     })
@@ -233,7 +325,7 @@ async function recordGift(s) {
       Name: m.recipient_name,
       "Certificate Type": "Class / Workshop",
       Value: String(amount),
-      "🧩 Type of class": `Керамика · 2 занятия · ${pkgLabel}`,
+      "🧩 Type of class": handpan ? "Хэндпан · пробное занятие · 90 минут" : `Керамика · 2 занятия · ${pkgLabel}`,
       Recipient: [m.recipient_name, m.recipient_contact].filter(Boolean).join(" · "),
       Client: [m.buyer_name, m.buyer_phone, email].filter(Boolean).join(" · "),
       "Purchase Date": date,
@@ -244,7 +336,7 @@ async function recordGift(s) {
   })
 
   await telegram(
-    `🎁 Новый подарочный сертификат — €${amount}\n` +
+    `🎁 Новый подарочный сертификат${handpan ? " · ХЭНДПАН (пробное занятие)" : ""} — €${amount}\n` +
     `Кому: ${m.recipient_name}${m.recipient_contact ? ` (${m.recipient_contact})` : ""}\n` +
     `Как передать: ${DELIVERY[m.delivery] || m.delivery}\n` +
     `Язык страницы: ${m.lang === "uk" ? "🇺🇦 украинский" : "русский"}\n` +
@@ -259,7 +351,7 @@ http.createServer(async (req, res) => {
   const origin = ALLOWED_ORIGINS.includes(req.headers.origin) ? req.headers.origin : null
   const url = req.url.split("?")[0]
 
-  if (req.method === "OPTIONS" && url === "/gift/checkout") {
+  if (req.method === "OPTIONS" && (url === "/gift/checkout" || url === "/gift/donate")) {
     res.writeHead(204, {
       ...(origin ? { "Access-Control-Allow-Origin": origin } : {}),
       "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -270,6 +362,7 @@ http.createServer(async (req, res) => {
   }
   if (req.method === "GET" && url === "/gift/health") return send(res, 200, { ok: true })
   if (req.method === "POST" && url === "/gift/checkout") return checkout(req, res, origin)
+  if (req.method === "POST" && url === "/gift/donate") return donate(req, res, origin)
   if (req.method === "POST" && url === "/gift/webhook") return webhook(req, res)
   res.writeHead(404); res.end("Not found")
 }).listen(3002, "127.0.0.1", () => console.log("Saged gifts listening on 127.0.0.1:3002"))
