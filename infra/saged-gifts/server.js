@@ -160,6 +160,8 @@ async function checkout(req, res, origin) {
     success_url: `${SITE}${page}?paid=1&p=${pkgKey}`,
     cancel_url: `${SITE}${page}?cancelled=1#order`,
     "payment_intent_data[description]": `Gift certificate ${handpan ? "handpan trial lesson" : pkg.label} for ${recipientName}`,
+    // Unpaid checkouts expire after 1 hour (Stripe default is 24 h), so the "didn't pay" alert comes the same day.
+    expires_at: String(Math.floor(Date.now() / 1000) + 60 * 60),
   }
   for (const [k, v] of Object.entries(meta)) {
     params[`metadata[${k}]`] = v
@@ -251,6 +253,13 @@ async function webhook(req, res) {
     } catch (e) { console.error("record renewal", e.message); res.writeHead(500); return res.end("retry") }
   }
 
+  // Started a gift checkout but didn't pay → Telegram alert with a WhatsApp link, so Diana can follow up.
+  if (evt.type === "checkout.session.expired") {
+    const s = evt.data.object
+    if (s.metadata?.kind === "gift") await abandonedAlert(s)
+    res.writeHead(200); return res.end("ok")
+  }
+
   if (evt.type !== "checkout.session.completed") { res.writeHead(200); return res.end("ignored") }
   const s = evt.data.object
   if (s.metadata?.kind === "donation") {
@@ -272,6 +281,27 @@ async function webhook(req, res) {
     console.error("record gift", e.message)
     res.writeHead(500); res.end("retry")   // Stripe retries on non-2xx
   }
+}
+
+async function abandonedAlert(s) {
+  const m = s.metadata || {}
+  if (/тест|test/i.test(`${m.recipient_name} ${m.buyer_name}`)) { console.log(`expired test ${s.id} — no alert`); return }
+  const handpan = m.product === "handpan"
+  const uk = m.lang === "uk"
+  const what = handpan ? "хэндпан · пробное занятие" : `керамика · ${PACKAGES[m.package]?.label || m.package}`
+  const digits = String(m.buyer_phone || "").replace(/\D/g, "")
+  const text = uk
+    ? `Вітаю, ${m.buyer_name}! Це Saged Club 🙂 Бачимо, ви почали оформлювати подарунковий сертифікат для ${m.recipient_name}, але оплата не завершилася. Можемо допомогти або оформити вручну — просто напишіть.`
+    : `Здравствуйте, ${m.buyer_name}! Это Saged Club 🙂 Видим, вы начали оформлять подарочный сертификат для ${m.recipient_name}, но оплата не завершилась. Можем помочь или оформить вручную — просто напишите.`
+  const wa = digits.length >= 7 ? `https://wa.me/${digits}?text=${encodeURIComponent(text)}` : "(номер неполный)"
+  await telegram(
+    `⏳ Не оплатили сертификат — €${(s.amount_total || 0) / 100} · ${what}\n` +
+    `Покупатель: ${m.buyer_name} · ${m.buyer_phone}\n` +
+    `Для: ${m.recipient_name}${m.from_line ? ` · от: ${m.from_line}` : ""}\n` +
+    `Язык: ${uk ? "🇺🇦 украинский" : "русский"}\n` +
+    `Написать: ${wa}`
+  )
+  console.log(`abandoned alert ${s.id}`)
 }
 
 // NocoDB's v2 "create record" answers 422 on these tables even when the row is saved,

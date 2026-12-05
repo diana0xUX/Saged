@@ -167,6 +167,8 @@
   .sticky__row { display: flex; gap: 0.5rem; }
   .sticky__row .btn { flex: 1 1 0; padding-left: 0.8rem; padding-right: 0.8rem; }
   .sticky__row .btn--wa { flex: 0 0 auto; }
+  .deadline { margin: -0.5rem 0 1.25rem; font-weight: 600; color: var(--terracotta); }
+  .deadline--form { margin: 0 0 0.75rem; text-align: center; font-size: 0.95rem; }
   .alt-wa { text-align: center; margin: 1rem 0 0; font-size: 0.95rem; }
   .alt-wa a { font-weight: 600; }
 
@@ -209,6 +211,7 @@
         <span class="price-pill">На одного — <b>60 €</b></span>
         <span class="price-pill">На двоих — <b>120 €</b></span>
       </div>
+      <p class="deadline" data-until="2026-12-21">Закажите до 20 декабря — пришлём сертификат до праздников.</p>
       <div class="cta-row">
         <a class="btn" href="#order" data-cta="hero">Купить сертификат</a>
         <a class="btn btn--wa" href="https://wa.me/34605543300?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%20%D0%BD%D0%B0%20%D0%BA%D0%B5%D1%80%D0%B0%D0%BC%D0%B8%D0%BA%D1%83.%0A%D0%9D%D0%B0%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B8%D0%BB%D0%B8%20%D0%BD%D0%B0%20%D0%B4%D0%B2%D0%BE%D0%B8%D1%85%3A%20%0A%D0%98%D0%BC%D1%8F%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8F%3A%20%0A%D0%95%D1%81%D0%BB%D0%B8%20%D0%B5%D1%81%D1%82%D1%8C%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%8B%20%E2%80%94%20%D1%81%D0%BF%D1%80%D0%BE%D1%88%D1%83%20%D0%B7%D0%B4%D0%B5%D1%81%D1%8C%20%3A%29" target="_blank" rel="noopener" data-cta="hero-whatsapp">Написать в WhatsApp</a>
@@ -296,6 +299,7 @@
           </fieldset>
 
           <p class="form-error hidden" id="form-error" role="alert"></p>
+          <p class="deadline deadline--form" data-until="2026-12-21">Закажите до 20 декабря — пришлём сертификат до праздников.</p>
           <button class="btn btn--block" type="submit" id="pay-btn">Оплатить 60 € →</button>
           <p class="pay-note">Безопасная оплата картой через Stripe · чек придёт на почту</p>
           <p class="alt-wa"><a href="https://wa.me/34605543300?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%20%D0%BD%D0%B0%20%D0%BA%D0%B5%D1%80%D0%B0%D0%BC%D0%B8%D0%BA%D1%83.%0A%D0%9D%D0%B0%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B8%D0%BB%D0%B8%20%D0%BD%D0%B0%20%D0%B4%D0%B2%D0%BE%D0%B8%D1%85%3A%20%0A%D0%98%D0%BC%D1%8F%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8F%3A%20%0A%D0%95%D1%81%D0%BB%D0%B8%20%D0%B5%D1%81%D1%82%D1%8C%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%8B%20%E2%80%94%20%D1%81%D0%BF%D1%80%D0%BE%D1%88%D1%83%20%D0%B7%D0%B4%D0%B5%D1%81%D1%8C%20%3A%29" target="_blank" rel="noopener" data-cta="form-whatsapp">Не уверены? Напишите нам в WhatsApp — расскажем подробнее и оформим сертификат вручную.</a></p>
@@ -410,6 +414,8 @@
       });
   });
 
+  // Deadline lines hide themselves after their date, so they never become a false promise.
+  document.querySelectorAll('.deadline[data-until]').forEach(function (el) { if (new Date() >= new Date(el.dataset.until + 'T00:00:00')) el.hidden = true; });
   // Return from Stripe
   var q = new URLSearchParams(location.search);
   if (q.get('paid') === '1') {
