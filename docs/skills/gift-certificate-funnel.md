@@ -27,6 +27,11 @@ A new gift offer needs: a landing page that sells it, payment, records + alert w
 ## When it doesn't sell
 Check in this order: enough visits (cold traffic ≈ 1–2 buyers per 100 page loads) → breakdown by placement/age/device → server log: any real `checkout created`? → is the WhatsApp path as visible as pay? → is the Pixel even seeing anyone (consent rate)?
 
+## Closing the sale
+- Unpaid checkouts expire after 1 h and send a Telegram «⏳ Не оплатили» alert with a WhatsApp follow-up link (server `abandonedAlert`). Use test names with «ТЕСТ» so tests don't alert.
+- Deadlines on pages carry `data-until` and hide themselves after the date — never leave a false promise live.
+
 ## Anti-patterns
 - Splitting €30 over 19 days into two €15 ad sets: Meta's minimum is ~€16 for that length → shorten the dates instead.
+- Building paths with `'/ua/' in path` when paths have no leading slash (`ua/gifts/…`): the UA page got the RU depth and alt. Use `path.startswith('ua/')`.
 - Writing a new Meta script without opening this folder's skills first (re-hit the `standard_enhancements` deprecation that was already documented).
