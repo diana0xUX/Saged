@@ -1,6 +1,6 @@
 # Skill — Meta Marketing API write pre-flight
 
-_Last used: 2026-05-28 (kids campaign launch). Saved 3 round-trips by reading existing state._
+_Last used: 2026-12-05 (handpan gift ads). Skipping this file cost 3 failed POSTs._
 
 ## Problem
 
@@ -54,3 +54,11 @@ Pause any campaign that is `effective_status: ACTIVE` past `stop_time`, plus any
 - Trusting your mental model of "I've done this before" — Meta v25.0 still ships breaking changes mid-version
 - Copying the entire `targeting` object from a reference and changing one field — Advantage+ Audience and Advantage+ Placements are independent toggles; treat each as a separate decision
 - Skipping the GET because "the docs say what fields to send" — the docs are 6 months behind production
+
+## New landmines (2026-12-05, API v26.0)
+- `standard_enhancements` is still rejected (3858504): copy the full per-feature OPT_OUT list from a working creative (`GET <creative>?fields=degrees_of_freedom_spec`) instead.
+- Lifetime budget too low for the date range (1885272, "must be more than €16"): about €0.85/day minimum. Shorten the dates, don't split the money thinner.
+- Instagram `explore` placement is deprecated: use only `explore_home` in `instagram_positions`.
+- When editing targeting, GET it, change it, and drop the read-only city fields (`name`, `region`, `region_id`, `country`) before POSTing the full object back.
+- A failed multi-step build leaves an empty campaign: delete it (never-ran drafts only) before re-running.
+
