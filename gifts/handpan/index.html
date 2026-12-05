@@ -66,7 +66,8 @@
   .price-pill { background: var(--sand); border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.95rem; }
   .price-pill b { color: var(--terracotta); font-weight: 600; }
   .hero__photo { border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--sand); }
-  .hero__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .hero__photo { aspect-ratio: 1 / 1; }
+  .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
   @media (min-width: 860px) {
     .hero { grid-template-columns: 1.05fr 1fr; align-items: center; gap: 3rem; padding-top: 2rem; padding-bottom: 4rem; }
     .hero__photo { aspect-ratio: 4 / 5; }
@@ -202,7 +203,6 @@
 <main>
   <section class="wrap hero">
     <div>
-      <p class="eyebrow">Подарочный сертификат</p>
       <h1 class="display">Подарите не вещь, а&nbsp;<em>впечатление</em></h1>
       <p class="lead">Пробное занятие по игре на хэндпане — познакомиться с&nbsp;удивительным инструментом, почувствовать его мягкое звучание и&nbsp;сыграть свою первую мелодию.</p>
       <div class="prices">
@@ -217,7 +217,6 @@
 
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">Что внутри</p>
       <h2 class="display">90 минут погружения в&nbsp;музыку</h2>
       <div class="steps">
         <div class="step"><h3>Знакомство с инструментом</h3><p>Преподаватель Денис покажет, как устроен хэндпан и как извлекать звук.</p></div>
@@ -231,7 +230,6 @@
   <section class="order" id="order">
     <div class="wrap order__grid">
       <div class="order__intro">
-        <p class="eyebrow">Оформление</p>
         <h2 class="display">Купить сертификат</h2>
         <p>Заполните пару полей и оплатите картой. Сертификат отправим получателю или распечатаем — заберёте в студии.</p>
       </div>
@@ -306,7 +304,6 @@
 
   <section class="section faq">
     <div class="wrap">
-      <p class="eyebrow">Вопросы</p>
       <h2 class="display">Часто спрашивают</h2>
       <details><summary>Нужен ли музыкальный опыт?</summary><p>Нет. Занятие подходит для тех, кто никогда не играл. Инструменты предоставляем — брать с собой ничего не нужно.</p></details>
       <details><summary>Что входит в сертификат?</summary><p>Одно пробное групповое занятие по хэндпану с преподавателем Денисом, 90 минут. В группе — до пяти человек. Стоимость — 30 €.</p></details>
