@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekaterina Shárova — Saged Pigment Lab</title>
+<meta name="description" content="Ekaterina Shárova is the artist and researcher behind Saged Pigment Lab. She works on paper and in ceramics, and is collecting natural pigments from Spanish earth.">
+<meta property="og:title" content="Ekaterina Shárova — Saged Pigment Lab">
+<meta property="og:description" content="The artist and researcher behind Saged Pigment Lab: paper, ceramics and colour from Spanish earth.">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="https://saged.club/assets/images/pigment-lab-earth-stones.jpg">
+
+<style>
+  @font-face { font-family: 'Costa'; src: url('/assets/fonts/costa-light.otf') format('opentype'); font-weight: 300; font-style: normal; font-display: swap; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pigment-lab/lab.css?v=20261207b">
+<link rel="stylesheet" href="/pigment-lab/project.css?v=20261207b">
+<style>
+  /* ─── Artist page ─── */
+  .ahero { padding: 150px 0 clamp(64px, 8vw, 104px); }
+  .ahero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .ahero h1 { font-size: clamp(2.4rem, 5.6vw, 4.8rem); line-height: .98; margin: 16px 0 24px; }
+  .ahero h1 em { font-style: normal; color: var(--terracotta); }
+  .ahero__role { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--muted); max-width: 34ch; margin-bottom: 28px; }
+  .ahero__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+  .ahero__tags span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 13px; color: var(--ink); background: var(--bg); }
+  .ahero__photo { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4/5; background: var(--bg-sand); }
+  .ahero__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .ahero__photo figcaption { position: absolute; left: 16px; bottom: 16px; background: rgba(250,247,242,.92); border-radius: 999px; padding: 6px 14px; font-size: 13px; color: var(--ink); }
+  .ahero .katya-note { max-width: 46ch; }
+
+  .astatement { max-width: 860px; margin: 0 auto; text-align: center; }
+  .astatement blockquote { margin: 0; font-family: 'Costa', Georgia, serif; font-size: clamp(1.8rem, 4.2vw, 3rem); line-height: 1.15; color: var(--bg); }
+  .astatement cite { display: block; margin-top: 22px; font-style: normal; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--pigment-ochre); }
+  .astatement .katya-note { text-align: left; margin: 32px auto 0; max-width: 560px; }
+
+  .practice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .practice article { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .practice .media { aspect-ratio: 4/3; background: var(--bg-sand); overflow: hidden; }
+  .practice .media img { width: 100%; height: 100%; object-fit: cover; }
+  .practice .body { padding: 24px 26px 28px; }
+  .practice h3 { font-size: 1.6rem; margin-bottom: 10px; }
+  .practice p { font-size: 15px; color: var(--muted); margin: 0; }
+  @media (max-width: 900px) { .practice { grid-template-columns: 1fr; } }
+
+  .path { max-width: 820px; margin: 0 auto; list-style: none; padding: 0; }
+  .path li { display: grid; grid-template-columns: 140px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line); margin: 0; }
+  .path li:first-child { border-top: 1px solid var(--line); }
+  .path .when { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--terracotta); padding-top: 4px; }
+  .path h3 { font-size: 1.4rem; margin-bottom: 6px; }
+  .path p { margin: 0; color: var(--muted); font-size: 15px; }
+  @media (max-width: 560px) { .path li { grid-template-columns: 1fr; gap: 6px; } }
+
+  .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .works .photo-placeholder { aspect-ratio: 1; border-radius: 14px; }
+  @media (max-width: 700px) { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  @media (max-width: 860px) { .ahero__grid { grid-template-columns: 1fr; } .ahero__photo { max-width: 440px; } }
+</style>
+<script defer data-domain="saged.club" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+
+<nav class="pnav" aria-label="Pigment Lab">
+  <a href="/pigment-lab/" class="pnav__brand">Saged Pigment Lab</a>
+  <div class="pnav__links">
+    <a href="/pigment-lab/#about">About</a>
+    <a href="/pigment-lab/artist/" style="color: var(--terracotta);">Artist</a>
+    <a href="/pigment-lab/#method">Method</a>
+    <a href="/pigment-lab/#season">Season</a>
+    <a href="/pigment-lab/#notes">Field notes</a>
+  </div>
+  <a href="/pigment-lab/#take-part" class="btn">Take part</a>
+</nav>
+
+<!-- ─── Hero ─── -->
+<header class="ahero">
+  <div class="wrap">
+    <div class="ahero__grid">
+      <div>
+        <span class="section-label">The artist</span>
+        <h1>Ekaterina <em>Shárova</em></h1>
+        <p class="ahero__role">Artist and researcher. She paints on paper and works in clay, and is spending a year collecting colour from Spanish earth.</p>
+        <div class="ahero__tags">
+          <span>Painting on paper</span>
+          <span>Ceramics</span>
+          <span>Natural pigments</span>
+          <span>Valencia</span>
+        </div>
+        <div class="phero__ctas" style="justify-content: flex-start;">
+          <a href="/pigment-lab/" class="btn">Her project: Pigment Lab</a>
+          <a href="https://www.instagram.com/eka_sharova_/" class="btn btn--line" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <div class="katya-note"><p>A portrait or a photo of you at work would go here, in place of the stones. Also: is Instagram the right link, or do you have a website?</p></div>
+      </div>
+      <figure class="ahero__photo">
+        <img src="/assets/images/pigment-lab-earth-stones.jpg" alt="Ekaterina Shárova's hand holding red and ochre stones collected for pigments">
+        <figcaption>Collecting, winter 2026</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<!-- ─── In her words ─── -->
+<section class="ps ps--ink">
+  <div class="wrap">
+    <div class="astatement">
+      <span class="section-label" style="color: var(--pigment-ochre);">In her words</span>
+      <blockquote>Why colour from the land?</blockquote>
+      <div class="katya-note"><p>Two or three sentences in your own words: why you want to make your own colours, and why from Spanish earth. This becomes the large quote here, signed with your name.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Practice ─── -->
+<section class="ps">
+  <div class="wrap">
+    <div class="ps__head">
+      <span class="section-label">Practice</span>
+      <h2>Paper, clay and colour</h2>
+      <p>Her work moves between painting and ceramics. Pigment Lab joins the two: what fails in the kiln still has a life on paper.</p>
+    </div>
+    <div class="practice">
+      <article>
+        <div class="media"><img src="/assets/images/pigment-lab/london-40.jpg" alt="Rows of handmade paint squares" loading="lazy"></div>
+        <div class="body"><h3>Painting on paper</h3><p>Colour tested with the brush: how each pigment flows, layers and holds up to light.</p></div>
+      </article>
+      <article>
+        <div class="media"><div class="photo-placeholder" style="height:100%; border:0; border-radius:0;"><span class="icon">◻</span>Photo: a relief ceramic piece</div></div>
+        <div class="body"><h3>Ceramics in relief</h3><p>Ceramic panels with raised patterns and her own oxide glazes, made at Saged's studio in Valencia.</p></div>
+      </article>
+      <article>
+        <div class="media"><img src="/assets/images/pigment-lab/london-18.jpg" alt="A turquoise copper mineral held in the hand" loading="lazy"></div>
+        <div class="body"><h3>Natural pigments</h3><p>Minerals, earths and plants, ground and washed by hand, without synthetic additives.</p></div>
+      </article>
+    </div>
+    <div class="katya-note" style="max-width: 680px; margin: 24px auto 0;"><p>Please check these three descriptions, and send a photo of one of your relief ceramic pieces.</p></div>
+  </div>
+</section>
+
+<!-- ─── Path ─── -->
+<section class="ps ps--sand">
+  <div class="wrap">
+    <div class="ps__head">
+      <span class="section-label">Path</span>
+      <h2>How she got here</h2>
+    </div>
+    <ul class="path">
+      <li>
+        <span class="when">Nov 2026</span>
+        <div><h3>Pigment extraction course, London</h3><p>Traditional pigment-making from minerals and plants at The King's Foundation School of Traditional Arts. <a href="/pigment-lab/notes/london-course/">Read the field note</a>.</p></div>
+      </li>
+      <li>
+        <span class="when">2026</span>
+        <div><h3>Member of Saged's studio, Valencia</h3><p>Works in the Saged ceramics studio, where Pigment Lab is based.</p></div>
+      </li>
+      <li>
+        <span class="when">Earlier</span>
+        <div><h3>Valencian tile painting</h3><p>Studied traditional Valencian tile painting and socarrat in depth.</p></div>
+      </li>
+    </ul>
+    <div class="katya-note" style="max-width: 820px; margin: 24px auto 0;"><p>Add your own milestones: where you studied art, exhibitions, years. Please also check that the tile-painting line is right and say if you'd like the course named.</p></div>
+  </div>
+</section>
+
+<!-- ─── Works ─── -->
+<section class="ps">
+  <div class="wrap">
+    <div class="ps__head">
+      <span class="section-label">Selected works</span>
+      <h2>Her work</h2>
+    </div>
+    <div class="works">
+      <div class="photo-placeholder"><span class="icon">◻</span>Work 1</div>
+      <div class="photo-placeholder"><span class="icon">◻</span>Work 2</div>
+      <div class="photo-placeholder"><span class="icon">◻</span>Work 3</div>
+      <div class="photo-placeholder"><span class="icon">◻</span>Work 4</div>
+      <div class="photo-placeholder"><span class="icon">◻</span>Work 5</div>
+      <div class="photo-placeholder"><span class="icon">◻</span>Work 6</div>
+    </div>
+    <div class="katya-note" style="max-width: 680px; margin: 24px auto 0;"><p>Send 4–6 photos of finished works (paper and ceramics), each with a title, year and material.</p></div>
+  </div>
+</section>
+
+<!-- ─── In Pigment Lab ─── -->
+<section class="ps" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="final">
+      <img src="/assets/images/pigment-lab/london-05.jpg" alt="" loading="lazy">
+      <div class="final__inner">
+        <h2>Her research, her findings</h2>
+        <p>Asociación Cultural Saged hosts Pigment Lab and documents it. All recipes, methods and findings remain Ekaterina Shárova's own.</p>
+        <a href="/pigment-lab/" class="btn">Follow Pigment Lab</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Saged Pigment Lab · Season 1 · Asociación Cultural Saged</span>
+    <span><a href="mailto:info@saged.club?subject=Pigment Lab">info@saged.club</a></span>
+  </div>
+</footer>
+
+<script src="/assets/tracking.js?v=20261205" defer></script>
+</body>
+</html>
