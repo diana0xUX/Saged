@@ -461,7 +461,7 @@
 
   /* ─── Activity page ─── */
   .entry-head { padding: 64px 0 40px; }
-  .entry-head h1 { font-size: clamp(2.2rem, 6vw, 4rem); max-width: 16ch; margin: 6px 0 20px; overflow-wrap: break-word; }
+  .entry-head h1 { font-size: clamp(2rem, 5vw, 3.6rem); max-width: none; margin: 6px 0 20px; text-wrap: balance; }
   .entry-head .post-meta { padding: 0; }
   .entry-head .lead { font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--muted); max-width: 52ch; margin-top: 20px; }
   .entry-body { max-width: 680px; padding-bottom: 64px; }
