@@ -35,7 +35,7 @@ const HANDPAN = { amount: 3000, label: "хэндпан · пробное зан�
 const DONATION_AMOUNTS = [5, 10, 20, 50, 100]
 const DONATION_PAGES = { ru: "/friends/", draft: "/drafts/friends-ru.html" }
 
-const DELIVERY = { send: "Отправить получателю", pickup: "Забрать распечатанный в студии" }
+const DELIVERY = { buyer: "Прислать покупателю в WhatsApp", send: "Отправить получателю", pickup: "Забрать распечатанный в студии" }
 
 // Per-language page + what the buyer sees on Stripe. Internal records/alerts stay in Russian.
 // Stripe Checkout has no Ukrainian, so "uk" uses locale "auto" (buyer's phone language, else English).
@@ -45,7 +45,7 @@ const LANGS = {
   uk: { page: "/ua/gifts/", locale: "auto", forWord: "Для",
         names: { "1": "Подарунковий сертифікат · 2 заняття керамікою · на одного",
                  "2": "Подарунковий сертифікат · 2 заняття керамікою · на двох" },
-        delivery: { send: "Надіслати отримувачу", pickup: "Забрати надрукований у студії" } },
+        delivery: { buyer: "Надіслати покупцю у WhatsApp", send: "Надіслати отримувачу", pickup: "Забрати надрукований у студії" } },
 }
 
 // ---------- helpers ----------

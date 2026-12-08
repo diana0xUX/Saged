@@ -8,7 +8,7 @@ A new gift offer needs: a landing page that sells it, payment, records + alert w
 
 ## Recipe
 
-**1. Page — clone, don't invent.** Copy `gifts/index.html` (RU first, per Russian-first rule) to `gifts/<offer>/index.html`; fix relative paths (`../` → `../../`). Change: title/meta/og/canonical, hero, steps, package choices, FAQ, sticky label (keep it short: «Купить · 30 €» — the long one wraps on phones), `PRICES`, payload `product`, sessionStorage key, Pixel `content_name`. Keep the form, validation and return-from-Stripe logic as is.
+**1. Page — clone, don't invent.** Copy `gifts/index.html` (RU first, per Russian-first rule) to `gifts/<offer>/index.html`; fix relative paths (`../` → `../../`). Change: title/meta/og/canonical, hero, steps, package choices, FAQ, sticky label (keep it short: «Купить · 30 €» — the long one wraps on phones), `PRICES`, payload `product`, sessionStorage key, Pixel `content_name`. Keep the form short: recipient name, buyer name, buyer WhatsApp — certificate goes to the buyer's WhatsApp (`delivery: 'buyer'`). Asking for the recipient's contact and a delivery choice was too much on a phone (2026-12-08). Keep the validation and return-from-Stripe logic as is.
 
 **2. DM-first, always (CLAUDE.md rule, offers ≤ €100).** «Написать в WhatsApp» equal to «Купить» in the hero (`.cta-row`), in the sticky bar (`.sticky__row`), and «Не уверены? Напишите…» under the pay button. Pre-filled structured message. The offer's contact person's number (handpan = Denis).
 

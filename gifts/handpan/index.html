@@ -191,6 +191,7 @@
     transform: translateY(110%); transition: transform 0.2s ease;
   }
   .sticky.show { transform: none; }
+  .sticky.show ~ .consent, .sticky.show ~ #consent { bottom: 5.25rem; }
   @media (min-width: 860px) { .sticky { display: none; } }
 
   /* Consent banner (Meta Pixel only after "Разрешить") */
@@ -245,7 +246,7 @@
     <div class="wrap order__grid">
       <div class="order__intro">
         <h2 class="display">Купить сертификат</h2>
-        <p>Заполните пару полей и оплатите картой. Сертификат отправим получателю или распечатаем — заберёте в студии.</p>
+        <p>Три поля и оплата картой. Сертификат пришлём вам в WhatsApp — перешлёте получателю или распечатаем в студии.</p>
       </div>
       <figure class="order__cert">
         <img class="cert-img" src="../../assets/images/handpan-gift-certificate.png" alt="Так выглядит подарочный сертификат Saged.club на занятие по хэндпану" width="764" height="1572" loading="lazy">
@@ -274,31 +275,16 @@
             <label class="field"><span>Имя получателя</span>
               <input type="text" name="recipient_name" autocomplete="off" maxlength="80" required placeholder="Например, Анна">
             </label>
-            <label class="field"><span>От кого <small>(подпишем на сертификате, по желанию)</small></span>
-              <input type="text" name="from_line" autocomplete="off" maxlength="80" placeholder="Например, от Маши">
-            </label>
           </fieldset>
 
           <fieldset>
-            <legend>3. Как передать сертификат</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="delivery" value="send" checked><span><strong>Отправить получателю</strong><small>Пришлём сертификат в WhatsApp или на почту</small></span></label>
-              <label class="choice"><input type="radio" name="delivery" value="pickup"><span><strong>Заберу распечатанный в студии</strong><small>C/ de les Cuines, 8 — договоримся о времени в WhatsApp</small></span></label>
-            </div>
-            <label class="field" id="recipient-contact-field" style="margin-top:1rem">
-              <span>WhatsApp или e-mail получателя</span>
-              <input type="text" name="recipient_contact" autocomplete="off" maxlength="120" placeholder="+34 … или name@mail.com">
-            </label>
-          </fieldset>
-
-          <fieldset>
-            <legend>4. Ваши контакты</legend>
+            <legend>3. Ваши контакты</legend>
             <label class="field"><span>Ваше имя</span>
               <input type="text" name="buyer_name" autocomplete="name" maxlength="80" required>
             </label>
             <label class="field"><span>Ваш WhatsApp</span>
-              <input type="tel" name="buyer_phone" autocomplete="tel" inputmode="tel" maxlength="40" required placeholder="+34 …">
-              <p class="hint">Напишем сюда, чтобы подтвердить заказ.</p>
+              <input type="tel" name="buyer_phone" autocomplete="tel" inputmode="tel" enterkeyhint="done" maxlength="40" required placeholder="+34 …">
+              <p class="hint">Сюда пришлём сертификат и подтвердим заказ.</p>
             </label>
           </fieldset>
 
@@ -353,17 +339,12 @@
   var form = document.getElementById('gift-form');
   var btn = document.getElementById('pay-btn');
   var errBox = document.getElementById('form-error');
-  var contactField = document.getElementById('recipient-contact-field');
-  var contactInput = form.recipient_contact;
 
   function selected(name) { var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
   function track(event, data) { try { if (window.fbq) window.fbq('track', event, data || {}); } catch (e) {} }
 
   function refresh() {
     btn.textContent = 'Оплатить ' + PRICES[selected('package')] + ' € →';
-    var send = selected('delivery') === 'send';
-    contactField.classList.toggle('hidden', !send);
-    contactInput.required = send;
   }
   form.addEventListener('change', refresh);
   refresh();
@@ -382,7 +363,6 @@
     errBox.classList.add('hidden');
     var checks = [
       [form.recipient_name, 'Напишите имя получателя.'],
-      [selected('delivery') === 'send' ? contactInput : null, 'Укажите WhatsApp или e-mail получателя — туда отправим сертификат.'],
       [form.buyer_name, 'Напишите ваше имя.'],
       [form.buyer_phone, 'Укажите ваш WhatsApp — напишем, чтобы подтвердить заказ.'],
     ];
@@ -397,10 +377,10 @@
     var payload = {
       product: 'handpan',
       package: pkg,
-      delivery: selected('delivery'),
+      delivery: 'buyer',
       recipient_name: form.recipient_name.value.trim(),
-      recipient_contact: selected('delivery') === 'send' ? contactInput.value.trim() : '',
-      from_line: form.from_line.value.trim(),
+      recipient_contact: '',
+      from_line: '',
       buyer_name: form.buyer_name.value.trim(),
       buyer_phone: form.buyer_phone.value.trim(),
     };
@@ -439,8 +419,8 @@
     try {
       var saved = JSON.parse(sessionStorage.getItem('saged_gift_handpan_form') || 'null');
       if (saved) {
-        ['recipient_name', 'recipient_contact', 'from_line', 'buyer_name', 'buyer_phone'].forEach(function (k) { if (saved[k]) form[k].value = saved[k]; });
-        ['package', 'delivery'].forEach(function (k) { var r = form.querySelector('input[name="' + k + '"][value="' + saved[k] + '"]'); if (r) r.checked = true; });
+        ['recipient_name', 'buyer_name', 'buyer_phone'].forEach(function (k) { if (saved[k]) form[k].value = saved[k]; });
+        ['package'].forEach(function (k) { var r = form.querySelector('input[name="' + k + '"][value="' + saved[k] + '"]'); if (r) r.checked = true; });
         refresh(); certName();
       }
     } catch (e) {}
