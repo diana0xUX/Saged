@@ -94,10 +94,39 @@ def build():
                              env={**os.environ, "TZ": "Europe/Madrid"}).stdout
         started = log.count("checkout created")
         tests = log.count("expired test")
-        paid = log.count("gift recorded")
+        paid = sum(1 for l in log.splitlines() if "gift recorded cs_live_" in l)
         lines.append(f"Gift certificates: {max(started - tests, 0)} opened payment · {paid} paid")
     except Exception:
         pass
+
+    # Since start: every campaign that is running now, over its whole life.
+    try:
+        live = all_pages(f"{acct}/campaigns", fields="id,name,start_time", effective_status='["ACTIVE"]')
+        if live:
+            lines.append("\nSince start (running ads):")
+            t_spend = t_visits = 0
+            first = None
+            for c in live:
+                d = (get(f"{c['id']}/insights", date_preset="maximum",
+                         fields="spend,inline_link_clicks,actions").get("data") or [{}])[0]
+                spend, visits = float(d.get("spend", 0)), act(d, "landing_page_view")
+                if spend < 0.01: continue   # switched on but never ran (e.g. "Parent")
+                t_spend += spend; t_visits += visits
+                st = datetime.strptime(c["start_time"], "%Y-%m-%dT%H:%M:%S%z").astimezone(TZ)
+                first = min(first, st) if first else st
+                per = f" · €{spend / visits:.2f}/visit" if visits else ""
+                lines.append(f"• {short(c['name'])} (from {st:%d %b}): €{spend:.2f} · {visits} page visits{per}")
+            if not first: raise LookupError("no running ad has spent yet")
+            lines.append(f"Total since start: €{t_spend:.2f} · {t_visits} page visits")
+            log = subprocess.run(["journalctl", "-u", "saged-gifts", "--since", f"{first:%Y-%m-%d} 00:00",
+                                  "--no-pager", "-o", "cat"], capture_output=True, text=True, timeout=60,
+                                 env={**os.environ, "TZ": "Europe/Madrid"}).stdout
+            sold = sum(1 for l in log.splitlines() if "gift recorded cs_live_" in l)   # cs_test_ = my test runs
+            lines.append(f"Gift certificates sold since {first:%d %b}: {sold}")
+    except LookupError:
+        lines.pop()   # drop the empty "Since start" heading
+    except Exception as e:
+        lines.append(f"(Since-start numbers unavailable: {e})")
 
     # Anything that needs Diana.
     problems = []
