@@ -1,0 +1,8 @@
+[Unit]
+Description=Morning Meta ads report to Telegram
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/saged-ads-report.env
+ExecStart=/usr/bin/python3 /opt/saged-ads-report/report.py
